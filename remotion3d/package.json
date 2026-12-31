@@ -1,0 +1,29 @@
+{
+  "name": "tokekk-verse-remotion3d",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Mesin animasi 3D TOKEKK VERSE (Remotion + three.js)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "cek": "tsc --noEmit",
+    "kilat": "node alat/kilat.mjs",
+    "uji": "node alat/uji_tetap.mjs",
+    "render:contoh": "remotion render src/index.ts Contoh out/contoh.mp4"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.0.4",
+    "@remotion/cli": "4.0.553",
+    "@remotion/three": "4.0.553",
+    "postprocessing": "6.39.6",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.553",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "@types/three": "0.180.0",
+    "typescript": "5.9.2"
+  }
+}

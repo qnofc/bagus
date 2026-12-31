@@ -1,0 +1,31 @@
+# Hasil render, bingkai, dan arsip TIDAK masuk repo (aturan bagian 15)
+node_modules/
+out/
+jadi/
+draf/
+bingkai/
+cadangan/
+*.mp4
+*.mov
+*.webm
+*.png.tmp
+remotion3d/out/
+remotion3d/.cache/
+**/lihat_dengar_out/
+**/gerak_out/
+**/sudut_out/
+**/kilat_out/
+# Rahasia: kunci ElevenLabs dan lainnya jangan pernah di-commit
+.env
+.env.*
+!.env.contoh
+# Python
+.venv/
+__pycache__/
+*.pyc
+# artefak audit mata & telinga dan cek lain (dibuat per run, tidak masuk repo)
+**/audit/
+**/eyes_out/
+**/periksa/
+remotion3d/.render.env
+alat/bin/
