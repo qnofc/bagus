@@ -35,6 +35,21 @@ export type Baju = {
   sepatuBot?: boolean; // sepatu bot tebal
   mata?: string; // warna mata
   mataKantuk?: boolean; // kelopak setengah turun
+  // ---- detail persis gambar referensi (revisi Bagas 31 Des 2026: "semirip mungkin 100% tanpa ubah") ----
+  rokPendek?: boolean; // rok lipit pendek seperti gambar; rok tetap kaku, tidak pernah tersingkap
+  kakiKulit?: boolean; // kaki tanpa celana, warna kulit, lutut semu merah
+  lenganPendek?: boolean; // lengan baju pendek, lengan bawah warna kulit
+  sarungTangan?: {sisi: 1 | -1; warna: string}; // sarung tangan sampai lengan bawah di satu sisi
+  tulisanKaos?: string[]; // tulisan putih di dada (yang terbaca di gambar saja)
+  grafisKaos?: 'hantu'; // gambar putih di kaos dalam: bentuk bulat bermata satu + bintang
+  lenganGembung?: boolean; // lengan baju besar menggembung
+  dadaTerbuka?: boolean; // kemeja terbuka tanpa baju dalam (hanya laki-laki), dada bertato garis
+  tatoLengan?: 1 | -1; // tato garis di lengan bawah sisi ini
+  gelangPutih?: 1 | -1; // pita putih di pergelangan sisi ini
+  sabuk?: string; // sabuk lebar
+  halo?: string; // lingkaran tipis melayang di atas kepala
+  hiasanKepala?: string; // hiasan salib dan panah di kepala kanan
+  kalengBahu?: boolean; // kaleng minuman emas berkaki di bahu kanan
 };
 
 export type Jalan = {dari: [number, number]; ke: [number, number]; mulai: number; selesai: number};
@@ -128,6 +143,40 @@ const useMotifCelana = (dasar: string, motif: Baju['motifCelana'], kulit: string
     }
     return jadi([1, 2]);
   }, [dasar, motif, kulit]);
+
+/** Tekstur kanvas kecil untuk detail baju (tulisan, gambar kaos, tato). */
+const useKanvas = (aktif: boolean, kunci: string, gambar: (x: CanvasRenderingContext2D) => void, w = 256, h = 256) =>
+  useMemo(() => {
+    if (!aktif || typeof document === 'undefined') return null;
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const x = c.getContext('2d')!;
+    gambar(x);
+    const t = new CanvasTexture(c);
+    t.colorSpace = SRGBColorSpace;
+    return t;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aktif, kunci]);
+
+const garisTato = (x: CanvasRenderingContext2D, w: number, h: number, benih: number) => {
+  x.strokeStyle = 'rgba(40,28,20,0.85)';
+  x.lineWidth = 3;
+  let s = benih;
+  const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  for (let k = 0; k < 7; k++) {
+    x.beginPath();
+    let px = w * (0.3 + r() * 0.4);
+    let py = h * (0.1 + r() * 0.2);
+    x.moveTo(px, py);
+    for (let j = 0; j < 5; j++) {
+      px += (r() - 0.5) * w * 0.35;
+      py += h * (0.1 + r() * 0.12);
+      x.lineTo(px, py);
+    }
+    x.stroke();
+  }
+};
 
 const acak = (n: number) => {
   const x = Math.sin(n * 127.1) * 43758.5453;
@@ -261,6 +310,44 @@ export const Badan: React.FC<BadanProps> = ({
   const teksturCelana = useMotifCelana(baju.celana, motif, baju.kulit);
   if (baju.bajuDalam && cewek) peringatkan('Kemeja terbuka hanya untuk tokoh laki-laki (aturan 6); diabaikan.');
   const kemejaTerbuka = Boolean(baju.bajuDalam) && !cewek;
+  const dadaTerbuka = Boolean(baju.dadaTerbuka) && !cewek; // tanpa baju dalam hanya untuk laki-laki
+  const teksTulisan = useKanvas(Boolean(baju.tulisanKaos), (baju.tulisanKaos ?? []).join('|'), (x) => {
+    x.clearRect(0, 0, 256, 256);
+    x.fillStyle = '#f4f4f4';
+    x.font = 'bold 92px sans-serif';
+    x.textAlign = 'left';
+    (baju.tulisanKaos ?? []).forEach((baris, i) => x.fillText(baris, 30, 100 + i * 100));
+  });
+  const teksGrafis = useKanvas(baju.grafisKaos === 'hantu', 'hantu', (x) => {
+    x.clearRect(0, 0, 256, 256);
+    // bentuk bulat putih menyerong ke kanan dengan satu mata hitam + bintang putih kecil
+    x.fillStyle = '#f4f4f4';
+    x.beginPath();
+    x.ellipse(170, 150, 70, 95, -0.3, 0, Math.PI * 2);
+    x.fill();
+    x.fillStyle = '#111';
+    x.beginPath();
+    x.ellipse(150, 140, 10, 20, 0, 0, Math.PI * 2);
+    x.fill();
+    x.fillStyle = '#f4f4f4';
+    x.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
+      const rr = i % 2 ? 11 : 26;
+      x.lineTo(60 + Math.cos(a) * rr, 175 + Math.sin(a) * rr);
+    }
+    x.fill();
+  });
+  const teksDada = useKanvas(dadaTerbuka, 'dada' + baju.kulit, (x) => {
+    x.fillStyle = baju.kulit;
+    x.fillRect(0, 0, 256, 256);
+    garisTato(x, 256, 256, 7);
+  });
+  const teksTatoLengan = useKanvas(Boolean(baju.tatoLengan), 'tl' + baju.kulit, (x) => {
+    x.fillStyle = baju.kulit;
+    x.fillRect(0, 0, 256, 256);
+    garisTato(x, 256, 256, 19);
+  });
 
   // ---- jalan: fase langkah dari JARAK tempuh supaya telapak tidak meluncur ----
   let x = posisi[0];
@@ -315,8 +402,40 @@ export const Badan: React.FC<BadanProps> = ({
   const Lengan: React.FC<{sisi: 1 | -1; rotX: number; rotZ: number}> = ({sisi, rotX, rotZ}) => (
     <group position={[sisi * (LEBAR / 2 + 0.06), KAKI + BADAN * 0.92, 0]} rotation={[rotX, 0, rotZ * sisi]}>
       <mesh geometry={gLengan} position={[0, -BADAN * 0.45, 0]} castShadow>
-        <meshStandardMaterial color={baju.lenganWarna ?? baju.kaos} roughness={0.8} />
+        <meshStandardMaterial color={baju.lenganPendek ? baju.kulit : baju.lenganWarna ?? baju.kaos} roughness={0.8} />
       </mesh>
+      {baju.lenganPendek ? (
+        // lengan pendek: kain hanya menutup bagian atas
+        <mesh position={[0, -BADAN * 0.12, 0]} castShadow>
+          <boxGeometry args={[0.122, BADAN * 0.28, 0.122]} />
+          <meshStandardMaterial color={baju.lenganWarna ?? baju.kaos} roughness={0.85} />
+        </mesh>
+      ) : null}
+      {baju.lenganGembung ? (
+        // lengan besar menggembung (kain tebal), tangan tetap keluar di ujung
+        <mesh position={[0, -BADAN * 0.5, 0.01]} castShadow>
+          <sphereGeometry args={[0.1, 14, 10]} />
+          <meshStandardMaterial color={baju.lenganWarna ?? baju.kaos} roughness={0.9} />
+        </mesh>
+      ) : null}
+      {baju.sarungTangan && baju.sarungTangan.sisi === sisi ? (
+        <mesh position={[0, -BADAN * 0.8, 0]} castShadow>
+          <boxGeometry args={[0.12, BADAN * 0.32, 0.12]} />
+          <meshStandardMaterial color={baju.sarungTangan.warna} roughness={0.85} />
+        </mesh>
+      ) : null}
+      {baju.tatoLengan === sisi && teksTatoLengan ? (
+        <mesh position={[0, -BADAN * 0.72, 0.0585]}>
+          <planeGeometry args={[0.112, BADAN * 0.42]} />
+          <meshStandardMaterial map={teksTatoLengan} roughness={0.75} />
+        </mesh>
+      ) : null}
+      {baju.gelangPutih === sisi ? (
+        <mesh position={[0, -BADAN * 0.86, 0]}>
+          <boxGeometry args={[0.118, 0.022, 0.118]} />
+          <meshStandardMaterial color="#f2f2f2" roughness={0.7} />
+        </mesh>
+      ) : null}
       {baju.lenganBawah ? (
         // lengan digulung: lengan bawah + lipatan kain
         <group position={[0, -BADAN * 0.7, 0]}>
@@ -350,7 +469,10 @@ export const Badan: React.FC<BadanProps> = ({
       {/* tangan capit huruf C, tanpa jari */}
       <mesh position={[0, -BADAN * 0.95, 0.01]} rotation={[0, Math.PI / 2, Math.PI * 0.15]} castShadow>
         <torusGeometry args={[0.042, 0.02, 10, 18, Math.PI * 1.45]} />
-        <meshStandardMaterial color={baju.kulit} roughness={0.7} />
+        <meshStandardMaterial
+          color={baju.sarungTangan && baju.sarungTangan.sisi === sisi ? baju.sarungTangan.warna : baju.kulit}
+          roughness={0.7}
+        />
       </mesh>
     </group>
   );
@@ -365,8 +487,19 @@ export const Badan: React.FC<BadanProps> = ({
       {([-1, 1] as const).map((sisi) => (
         <group key={sisi} position={[sisi * 0.09, KAKI, 0]} rotation={[sisi * ayun, 0, 0]}>
           <mesh geometry={gKaki} position={[0, -KAKI * 0.47, 0]} castShadow>
-            <meshStandardMaterial color={teksturCelana ? '#ffffff' : baju.celana} map={teksturCelana} roughness={0.9} />
+            <meshStandardMaterial
+              color={baju.kakiKulit ? baju.kulit : teksturCelana ? '#ffffff' : baju.celana}
+              map={baju.kakiKulit ? null : teksturCelana}
+              roughness={0.9}
+            />
           </mesh>
+          {baju.kakiKulit ? (
+            // lutut semu merah seperti gambar
+            <mesh position={[0, -KAKI * 0.42, 0.0765]}>
+              <circleGeometry args={[0.028, 14]} />
+              <meshBasicMaterial color="#f4a3a8" transparent opacity={0.35} />
+            </mesh>
+          ) : null}
           <mesh geometry={gSepatu} position={[0, -KAKI + (baju.sepatuBot ? 0.085 : 0.035), 0.03]} castShadow>
             <meshStandardMaterial color={baju.sepatu} roughness={0.6} />
           </mesh>
@@ -380,10 +513,38 @@ export const Badan: React.FC<BadanProps> = ({
       ))}
 
       {/* rok panjang: selalu menutup sampai bawah lutut, kaki di dalamnya */}
-      {berRok ? (
+      {berRok && baju.rokPendek ? (
+        // rok lipit pendek: dari pinggang sampai atas lutut, kaku (tidak berkibar/tersingkap)
+        <group position={[0, KAKI - 0.06, 0]}>
+          <mesh castShadow>
+            <cylinderGeometry args={[0.2, 0.29, 0.15, 20, 1, true]} />
+            <meshStandardMaterial color={baju.rok} roughness={0.85} side={2} />
+          </mesh>
+          {/* tutup atas rok: celah antara pinggang dan rok tertutup, dari atas tidak tembus ke kaki */}
+          <mesh position={[0, 0.075, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <circleGeometry args={[0.2, 20]} />
+            <meshStandardMaterial color={baju.rok} roughness={0.85} side={2} />
+          </mesh>
+          {Array.from({length: 20}).map((_, i) => {
+            const a = (i / 20) * Math.PI * 2;
+            return (
+              <mesh key={i} position={[Math.sin(a) * 0.247, 0, Math.cos(a) * 0.247]} rotation={[0, a, 0.0]}>
+                <boxGeometry args={[0.012, 0.15, 0.01]} />
+                <meshStandardMaterial color="#000000" roughness={0.9} />
+              </mesh>
+            );
+          })}
+        </group>
+      ) : berRok ? (
         // dari pinggang (sedikit masuk ke badan, tak ada celah perut) sampai betis; kaki di bawahnya tetap tertutup celana/stoking
         <mesh position={[0, (KAKI + 0.012 + 0.15) / 2, 0]} castShadow>
           <cylinderGeometry args={[0.2, 0.27, KAKI + 0.012 - 0.15, 16, 1, true]} />
+          <meshStandardMaterial color={baju.rok} roughness={0.85} side={2} />
+        </mesh>
+      ) : null}
+      {berRok && !baju.rokPendek ? (
+        <mesh position={[0, KAKI + 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <circleGeometry args={[0.2, 16]} />
           <meshStandardMaterial color={baju.rok} roughness={0.85} side={2} />
         </mesh>
       ) : null}
@@ -394,12 +555,59 @@ export const Badan: React.FC<BadanProps> = ({
           <mesh geometry={gBadan} position={[0, KAKI + BADAN / 2, 0]} scale={[1, 1 + napas, 1]} castShadow>
             <meshStandardMaterial color={baju.kaos} roughness={0.85} />
           </mesh>
+          {teksTulisan ? (
+            <mesh position={[-0.02, KAKI + BADAN * 0.5, 0.1015]}>
+              <planeGeometry args={[0.26, 0.26]} />
+              <meshBasicMaterial map={teksTulisan} transparent />
+            </mesh>
+          ) : null}
+          {dadaTerbuka && teksDada ? (
+            <group position={[0, KAKI + BADAN, 0.1015]}>
+              {/* belahan V: kulit bertato di tengah, kemeja menutup kiri kanan */}
+              <mesh position={[0, -BADAN * 0.16, 0]} rotation={[0, 0, -Math.PI / 2]}>
+                <circleGeometry args={[BADAN * 0.3, 3]} />
+                <meshStandardMaterial map={teksDada} roughness={0.75} />
+              </mesh>
+            </group>
+          ) : null}
+          {baju.kalengBahu ? (
+            // kaleng minuman emas dengan kaki-kaki tipis, berdiri di bahu kiri tokoh (kanan layar)
+            <group position={[LEBAR / 2 + 0.06, KAKI + BADAN + 0.012, 0]}>
+              <mesh position={[0, 0.085, 0]} castShadow>
+                <cylinderGeometry args={[0.028, 0.028, 0.12, 14]} />
+                <meshStandardMaterial color="#e0a63a" emissive="#5a3a08" emissiveIntensity={0.6} metalness={0.2} roughness={0.35} />
+              </mesh>
+              <mesh position={[0, 0.148, 0]}>
+                <cylinderGeometry args={[0.024, 0.028, 0.008, 14]} />
+                <meshStandardMaterial color="#d9d9dc" metalness={0.8} roughness={0.3} />
+              </mesh>
+              {[0, 1, 2, 3].map((i) => {
+                const a = (i / 4) * Math.PI * 2 + 0.4;
+                return (
+                  <mesh key={i} position={[Math.sin(a) * 0.035, 0.012, Math.cos(a) * 0.035]} rotation={[Math.cos(a) * 0.6, 0, -Math.sin(a) * 0.6]}>
+                    <boxGeometry args={[0.005, 0.04, 0.005]} />
+                    <meshStandardMaterial color="#111" />
+                  </mesh>
+                );
+              })}
+            </group>
+          ) : null}
+          {baju.sabuk ? (
+            <mesh position={[0, KAKI + 0.03, 0]}>
+              <boxGeometry args={[LEBAR + 0.012, 0.06, 0.212]} />
+              <meshStandardMaterial color={baju.sabuk} roughness={0.7} />
+            </mesh>
+          ) : null}
           {kemejaTerbuka ? (
             <group position={[0, KAKI + BADAN / 2, 0.101]}>
               {/* baju dalam kelihatan di belahan kemeja; tepi kemeja menutup kiri kanan */}
               <mesh>
                 <planeGeometry args={[0.13, BADAN * 0.98]} />
                 <meshStandardMaterial color={baju.bajuDalam} roughness={0.85} />
+              </mesh>
+              <mesh position={[0.01, -0.02, 0.002]} visible={Boolean(teksGrafis)}>
+                <planeGeometry args={[0.19, 0.19]} />
+                <meshBasicMaterial map={teksGrafis} transparent />
               </mesh>
               {([-1, 1] as const).map((sisi) => (
                 <mesh key={sisi} position={[sisi * 0.075, BADAN * 0.1, 0.004]} rotation={[0, 0, sisi * 0.18]}>
@@ -559,6 +767,35 @@ export const Badan: React.FC<BadanProps> = ({
               </mesh>
             ) : null}
             {/* tempat menaruh SiTokek di atas kepala: kaki napak di ubun-ubun */}
+            {baju.halo ? (
+              <mesh position={[0, KEPALA * 1.28, 0]} rotation={[Math.PI / 2 - 0.15, 0, 0]}>
+                <torusGeometry args={[0.13, 0.004, 6, 32]} />
+                <meshStandardMaterial color={baju.halo} emissive={baju.halo} emissiveIntensity={0.4} metalness={0.6} roughness={0.3} />
+              </mesh>
+            ) : null}
+            {baju.hiasanKepala ? (
+              // satu salib + tiga panah tegak di sisi kanan kepala, seperti gambar
+              <group position={[KEPALA * 0.22, KEPALA * 1.05, KEPALA * 0.35]}>
+                {[0, 0.05, 0.085, 0.115].map((dx, i) => (
+                  <group key={i} position={[dx, i === 0 ? 0 : 0.03, 0]}>
+                    <mesh position={[0, 0.05, 0]}>
+                      <boxGeometry args={[0.008, i === 0 ? 0.13 : 0.1, 0.006]} />
+                      <meshStandardMaterial color={baju.hiasanKepala} roughness={0.5} />
+                    </mesh>
+                    {i === 0 ? (
+                      <mesh position={[0, 0.03, 0]}>
+                        <boxGeometry args={[0.06, 0.008, 0.006]} />
+                        <meshStandardMaterial color={baju.hiasanKepala} roughness={0.5} />
+                      </mesh>
+                    ) : null}
+                    <mesh position={[0, i === 0 ? 0.125 : 0.105, 0]} rotation={[0, 0, Math.PI / 4]}>
+                      <boxGeometry args={[0.014, 0.014, 0.006]} />
+                      <meshStandardMaterial color={baju.hiasanKepala} roughness={0.5} />
+                    </mesh>
+                  </group>
+                ))}
+              </group>
+            ) : null}
             <group position={[0, KEPALA * 1.1, 0]}>{children}</group>
           </group>
         </group>

@@ -41,8 +41,10 @@ Bicara dengan Bagas dalam bahasa Indonesia sehari-hari.
 - Sebutkan usage terpakai sebelum render penuh; hampir habis -> berhenti dan tanya.
 
 ## Syarat kirim yang tidak pernah dianggap sepele
-- Aurat cewek tertutup: perut, badan, paha, celana dalam tidak pernah terlihat (sampul juga).
-  Baju sobek / kancing lepas hanya laki-laki, dan ada baju dalamnya.
+- Aurat cewek tertutup: perut, badan, celana dalam tidak pernah terlihat (sampul juga). Kaki dan paha
+  ikut gambar referensi tokohnya (revisi 31 Des: ref 3 rok pendek). Baju sobek / kancing lepas hanya
+  laki-laki; tanpa baju dalam hanya kalau begitu di gambar referensinya.
+- Tokoh = 5 gambar referensi Bagas, semirip mungkin tanpa diubah (`docs/karakter.md`). Jangan buat tokoh baru.
 - Rok tidak pernah terbuka di semua pose, sudut, figuran, sampul. `rokAman()` di baris pertama.
 - Pose cewek dihindari: tiduran, tengkurap, mengangkang, membungkuk ke kamera, kamera bawah ke rok.
 

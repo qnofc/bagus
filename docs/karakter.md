@@ -2,25 +2,25 @@
 
 Aturan tokoh lengkap ada di `docs/aturan.md` bagian 6-8 dan bagian Revisi.
 
-## Revisi Bagas 31 Des 2026: tokohnya adalah gambar referensi
-Lima gambar di `docs/referensi_karakter/ref_karakter_1-5.jpg` **adalah** tokohnya, tinggal dianimasikan.
-**Jangan membuat tokoh baru.** Di kode: `TOKOH_REFERENSI` dan `<TokohRef nomor={1..5} />` di
-`remotion3d/src/tokoh/Pemain.tsx`. Lembar banding (referensi di kiri, render di kanan) dibuat dari
-komposisi `Pratinjau` adegan 11-15.
+## Revisi terbaru Bagas 31 Des 2026: persis gambar referensi
+Lima gambar di `docs/referensi_karakter/ref_karakter_1-5.jpg` **adalah** tokohnya, dibuat
+**semirip mungkin 100% tanpa diubah**. Jangan membuat tokoh baru.
+Satu-satunya yang diganti: logo merek dagang asli dan tokoh kartun berlisensi, diganti bentuk umum paling mirip.
+Tetap: tangan capit huruf C, rok tidak pernah tersingkap, celana dalam tidak pernah terlihat, pose terlarang untuk cewek.
 
-| No | Gambar | Yang ditiru | Yang diganti (syarat tetap) |
+Kode: `TOKOH_REFERENSI` dan `<TokohRef nomor={1..5} />` di `remotion3d/src/tokoh/Pemain.tsx`.
+Lembar banding (referensi kiri, render kanan): komposisi `Pratinjau` adegan 11-15.
+
+| No | Peran | Isi (ikut gambar) | Yang diganti |
 | --- | --- | --- | --- |
-| 1 | ref_karakter_1 | rambut hitam acak, kacamata kotak, kulit terang, jaket hitam bergaris putih di lengan, celana hitam bermotif, sepatu hitam | logo merek di dada dihapus; tiga garis merek jadi dua garis; motif kartun berlisensi di celana jadi bintang merah muda dan putih |
-| 2 | ref_karakter_2 | rambut putih acak, kacamata bulat, kemeja seragam putih berkerah, dasi biru, celana putih | emblem sekolah, jepit dan motif salib dihapus |
-| 3 | ref_karakter_3 | cewek, rambut hitam panjang, pita hitam besar, jepit putih, kacamata bulat, pipi merah, kulit putih, kaos hitam, sepatu bot hitam | tulisan di kaos dihapus; rok pendek jadi **rok panjang**, kaki tertutup stoking hitam |
-| 4 | ref_karakter_4 | rambut abu-perak acak, mata biru setengah terpejam, kemeja hitam terbuka, lengan digulung, celana hitam robek, rantai perak, sepatu putih tebal | kemeja terbuka diberi **baju dalam putih**; tato dan aksesori salib/tanduk di kepala dihapus |
-| 5 | ref_karakter_5 | rambut hitam acak lebat, kacamata kotak, rompi abu terbuka di atas kaos gelap, lengan hitam, kalung perak, celana kotak-kotak, sepatu putih | gambar di kaos diganti polos |
-
-Semua tokoh tetap: badan kotak tinggi 1,3 satuan, tangan capit huruf C tanpa jari, rambut helai bergerak.
+| 3 | **"aku"** (kata Bagas) | cewek, rambut hitam panjang, pita hitam besar, jepit X putih, kacamata bulat, pipi merah, kulit putih, kaos hitam lengan pendek bertulisan putih, kalung pendek, sarung tangan hitam satu sisi, rok lipit hitam pendek, kaki putih lutut merah muda, sepatu bot hitam tebal | tidak ada. Tulisan kaos hanya huruf yang terbaca di gambar ("MA" / "DU"); sisanya tertutup rambut di gambar |
+| 4 | belum ditentukan | rambut abu-perak acak, halo emas tipis, hiasan salib dan panah hitam di kepala kanan, mata biru pucat setengah terpejam, kemeja hitam terbuka dengan dada bertato garis, lengan bawah kulit, tato lengan bawah, gelang putih, sabuk hitam lebar, celana hitam robek, rantai perak, sepatu putih tebal, kaleng emas berkaki di bahu | tulisan pada kaleng tidak ditiru (terlalu kecil, bisa jadi merek) |
+| 5 | belum ditentukan | rambut hitam acak lebat, kacamata kotak, rompi abu terbuka di atas kaos abu tua bergambar bentuk bulat putih bermata satu + bintang putih, lengan hitam menggembung, kalung perak, celana kotak-kotak, sepatu putih | tidak ada |
+| 1 | belum ditentukan | versi sebelumnya: rambut hitam acak, kacamata kotak, jaket hitam, celana hitam bermotif | logo merek di dada dihapus, tiga garis jadi dua, motif kartun berlisensi jadi bintang. Belum disamakan dengan revisi terbaru |
+| 2 | belum ditentukan | versi sebelumnya: rambut putih acak, kacamata bulat, kemeja seragam putih, dasi biru, celana putih | emblem, jepit dan motif salib belum dipasang. Belum disamakan dengan revisi terbaru |
 
 ## Belum diputuskan
-- Referensi mana yang jadi "aku" dan mana yang Bagas (aturan 6 masih menulis "aku" dengan jepit bintang
-  oranye dan kaos logo tokek). Preset lama `BAJU_AKU` dan `BAJU_BAGAS_CONTOH` belum diubah sampai Bagas menjawab.
+- Bagas = tokoh cowok yang mana (ref 1, 2, 4, atau 5). Preset lama `BAJU_AKU` dan `BAJU_BAGAS_CONTOH` belum dihapus sampai jelas.
 - Maskot Tokek ditunda Bagas; tidak ditampilkan.
 
 ## Figuran

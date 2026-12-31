@@ -11,7 +11,7 @@ masih ada kotak kosong. Aurat dan rok tidak pernah sepele.
 - [ ] Tidak ada yang tembus atau melayang (cek `sudut.py` 6 sudut)
 - [ ] Sendi tidak menyentak, tidak ada yang mematung
 - [ ] Keluarga tidak tertukar, kain tidak bernoda
-- [ ] Aurat cewek tertutup di semua gambar dan sampul
+- [ ] Aurat cewek tertutup di semua gambar dan sampul (perut, badan, celana dalam; kaki ikut gambar referensi)
 - [ ] Rok tidak pernah terbuka di semua pose, sudut, figuran, sampul
 
 ## Gambar
