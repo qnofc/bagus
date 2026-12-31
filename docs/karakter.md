@@ -17,10 +17,10 @@ Lembar banding (referensi kiri, render kanan): komposisi `Pratinjau` adegan 11-1
 | 4 | belum ditentukan | rambut abu-perak acak, halo emas tipis, hiasan salib dan panah hitam di kepala kanan, mata biru pucat setengah terpejam, kemeja hitam terbuka dengan dada bertato garis, lengan bawah kulit, tato lengan bawah, gelang putih, sabuk hitam lebar, celana hitam robek, rantai perak, sepatu putih tebal, kaleng emas berkaki di bahu | tulisan pada kaleng tidak ditiru (terlalu kecil, bisa jadi merek) |
 | 5 | belum ditentukan | rambut hitam acak lebat, kacamata kotak, rompi abu terbuka di atas kaos abu tua bergambar bentuk bulat putih bermata satu + bintang putih, lengan hitam menggembung, kalung perak, celana kotak-kotak, sepatu putih | tidak ada |
 | 1 | belum ditentukan | versi sebelumnya: rambut hitam acak, kacamata kotak, jaket hitam, celana hitam bermotif | logo merek di dada dihapus, tiga garis jadi dua, motif kartun berlisensi jadi bintang. Belum disamakan dengan revisi terbaru |
-| 2 | belum ditentukan | versi sebelumnya: rambut putih acak, kacamata bulat, kemeja seragam putih, dasi biru, celana putih | emblem, jepit dan motif salib belum dipasang. Belum disamakan dengan revisi terbaru |
+| 2 | **Bagas** (kata Bagas, 31 Des) | versi sebelumnya: rambut putih acak, kacamata bulat, kemeja seragam putih, dasi biru, celana putih | emblem, jepit dan motif salib belum dipasang. Belum disamakan dengan revisi terbaru |
 
 ## Belum diputuskan
-- Bagas = tokoh cowok yang mana (ref 1, 2, 4, atau 5). Preset lama `BAJU_AKU` dan `BAJU_BAGAS_CONTOH` belum dihapus sampai jelas.
+- Sudah dijawab Bagas 31 Des: "aku" = ref 3 (cewek), Bagas = ref 2 (cowok rambut putih). Preset lama `BAJU_AKU` dan `BAJU_BAGAS_CONTOH` belum diganti di kode; ref 2 juga belum disamakan dengan revisi "persis gambar".
 - Maskot Tokek ditunda Bagas; tidak ditampilkan.
 
 ## Figuran
