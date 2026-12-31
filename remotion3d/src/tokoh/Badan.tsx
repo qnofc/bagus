@@ -3,9 +3,10 @@
 // Gerak dasar dihitung dari frame (aturan 9 langkah 5), bukan dari angka beku.
 import React, {useMemo} from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
+import {CanvasTexture, RepeatWrapping, SRGBColorSpace} from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {GERAK, TOKOH} from '../konfigurasi';
-import {cekPose, langkahAman} from '../kunci';
+import {cekPose, langkahAman, peringatkan} from '../kunci';
 import {gestur, NamaGestur} from './gestur';
 
 export type Baju = {
@@ -19,6 +20,12 @@ export type Baju = {
   rok?: string; // ada = tokoh memakai rok panjang
   aksen?: string; // logo di dada
   jepit?: string; // jepit rambut bintang (warna)
+  pita?: string; // pita besar di atas kepala (referensi Bagas 31 Des)
+  dasi?: string; // dasi panjang di dada
+  kerah?: string; // kerah kemeja
+  /** Kemeja terbuka: HANYA tokoh laki-laki dan wajib ada baju dalam (aturan 6). Isi = warna baju dalam. */
+  bajuDalam?: string;
+  motifCelana?: 'kotak'; // celana kotak-kotak (motif sendiri, bukan merek)
 };
 
 export type Jalan = {dari: [number, number]; ke: [number, number]; mulai: number; selesai: number};
@@ -53,6 +60,32 @@ const LEBAR = 0.36;
 
 const useKotak = (w: number, h: number, d: number, r = 0.025) =>
   useMemo(() => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.2, h / 2.2, d / 2.2)), [w, h, d, r]);
+
+/** Tekstur kotak-kotak (plaid) buatan sendiri untuk celana. */
+const useKotakKotak = (dasar: string, aktif: boolean) =>
+  useMemo(() => {
+    if (!aktif || typeof document === 'undefined') return null;
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const x = c.getContext('2d')!;
+    x.fillStyle = dasar;
+    x.fillRect(0, 0, 128, 128);
+    x.fillStyle = 'rgba(0,0,0,0.45)';
+    for (let i = 0; i < 128; i += 32) {
+      x.fillRect(i, 0, 12, 128);
+      x.fillRect(0, i, 128, 12);
+    }
+    x.fillStyle = 'rgba(255,255,255,0.18)';
+    for (let i = 20; i < 128; i += 32) {
+      x.fillRect(i, 0, 3, 128);
+      x.fillRect(0, i, 128, 3);
+    }
+    const t = new CanvasTexture(c);
+    t.wrapS = t.wrapT = RepeatWrapping;
+    t.repeat.set(1, 2);
+    t.colorSpace = SRGBColorSpace;
+    return t;
+  }, [dasar, aktif]);
 
 const acak = (n: number) => {
   const x = Math.sin(n * 127.1) * 43758.5453;
@@ -125,13 +158,26 @@ const Rambut: React.FC<{gaya: 'acak' | 'panjang' | 'pendek'; warna: string; t: n
             );
           })
         : null}
+      {gaya === 'panjang' ? (
+        // massa rambut belakang lebih lebar dari kepala supaya dari depan terbaca panjang
+        <mesh position={[0, KEPALA * 0.35, -KEPALA * 0.44]} castShadow>
+          <boxGeometry args={[KEPALA * 1.12, KEPALA * 1.25, 0.05]} />
+          <meshStandardMaterial color={warna} roughness={0.7} />
+        </mesh>
+      ) : null}
       {gaya === 'panjang'
         ? ([-1, 1] as const).map((sisi) => (
-            // helai samping panjang di depan bahu
-            <mesh key={`sp${sisi}`} position={[sisi * KEPALA * 0.5, KEPALA * 0.45, 0.02]} castShadow>
-              <boxGeometry args={[0.05, KEPALA * 0.95, 0.09]} />
-              <meshStandardMaterial color={warna} roughness={0.7} />
-            </mesh>
+            // helai samping membingkai muka sampai rahang (tidak turun ke bahu supaya tidak tembus lengan)
+            <group key={`sp${sisi}`}>
+              <mesh position={[sisi * (KEPALA * 0.475 + 0.02), KEPALA * 0.42, KEPALA * 0.1]} castShadow>
+                <boxGeometry args={[0.045, KEPALA * 0.95, KEPALA * 0.55]} />
+                <meshStandardMaterial color={warna} roughness={0.7} />
+              </mesh>
+              <mesh position={[sisi * (KEPALA * 0.475 + 0.02), KEPALA * 0.1, KEPALA * 0.2]} rotation={[0.25, 0, sisi * 0.12]} castShadow>
+                <boxGeometry args={[0.04, KEPALA * 0.25, KEPALA * 0.3]} />
+                <meshStandardMaterial color={warna} roughness={0.7} />
+              </mesh>
+            </group>
           ))
         : null}
     </group>
@@ -169,6 +215,9 @@ export const Badan: React.FC<BadanProps> = ({
   const gKaki = useKotak(0.15, KAKI * 0.9, 0.15, 0.025);
   const gSepatu = useKotak(0.16, 0.07, 0.22, 0.02);
   const gMata = useKotak(0.058, 0.082, 0.02, 0.012);
+  const teksturCelana = useKotakKotak(baju.celana, baju.motifCelana === 'kotak');
+  if (baju.bajuDalam && cewek) peringatkan('Kemeja terbuka hanya untuk tokoh laki-laki (aturan 6); diabaikan.');
+  const kemejaTerbuka = Boolean(baju.bajuDalam) && !cewek;
 
   // ---- jalan: fase langkah dari JARAK tempuh supaya telapak tidak meluncur ----
   let x = posisi[0];
@@ -251,7 +300,7 @@ export const Badan: React.FC<BadanProps> = ({
       {([-1, 1] as const).map((sisi) => (
         <group key={sisi} position={[sisi * 0.09, KAKI, 0]} rotation={[sisi * ayun, 0, 0]}>
           <mesh geometry={gKaki} position={[0, -KAKI * 0.47, 0]} castShadow>
-            <meshStandardMaterial color={baju.celana} roughness={0.9} />
+            <meshStandardMaterial color={teksturCelana ? '#ffffff' : baju.celana} map={teksturCelana} roughness={0.9} />
           </mesh>
           <mesh geometry={gSepatu} position={[0, -KAKI + 0.035, 0.03]} castShadow>
             <meshStandardMaterial color={baju.sepatu} roughness={0.6} />
@@ -279,6 +328,41 @@ export const Badan: React.FC<BadanProps> = ({
           <mesh geometry={gBadan} position={[0, KAKI + BADAN / 2, 0]} scale={[1, 1 + napas, 1]} castShadow>
             <meshStandardMaterial color={baju.kaos} roughness={0.85} />
           </mesh>
+          {kemejaTerbuka ? (
+            <group position={[0, KAKI + BADAN / 2, 0.101]}>
+              {/* baju dalam kelihatan di belahan kemeja; tepi kemeja menutup kiri kanan */}
+              <mesh>
+                <planeGeometry args={[0.13, BADAN * 0.98]} />
+                <meshStandardMaterial color={baju.bajuDalam} roughness={0.85} />
+              </mesh>
+              {([-1, 1] as const).map((sisi) => (
+                <mesh key={sisi} position={[sisi * 0.075, BADAN * 0.1, 0.004]} rotation={[0, 0, sisi * 0.18]}>
+                  <boxGeometry args={[0.03, BADAN * 0.75, 0.008]} />
+                  <meshStandardMaterial color={baju.kaos} roughness={0.8} />
+                </mesh>
+              ))}
+            </group>
+          ) : null}
+          {baju.kerah ? (
+            ([-1, 1] as const).map((sisi) => (
+              <mesh key={`k${sisi}`} position={[sisi * 0.05, KAKI + BADAN - 0.025, 0.104]} rotation={[0, 0, sisi * 0.7]}>
+                <boxGeometry args={[0.08, 0.04, 0.012]} />
+                <meshStandardMaterial color={baju.kerah} roughness={0.8} />
+              </mesh>
+            ))
+          ) : null}
+          {baju.dasi ? (
+            <group position={[0, KAKI + BADAN * 0.55, 0.108]}>
+              <mesh position={[0, BADAN * 0.4, 0]}>
+                <boxGeometry args={[0.04, 0.035, 0.012]} />
+                <meshStandardMaterial color={baju.dasi} roughness={0.6} />
+              </mesh>
+              <mesh>
+                <boxGeometry args={[0.045, BADAN * 0.75, 0.01]} />
+                <meshStandardMaterial color={baju.dasi} roughness={0.6} />
+              </mesh>
+            </group>
+          ) : null}
           {baju.aksen ? (
             <mesh position={[0, KAKI + BADAN * 0.6, 0.102]}>
               <circleGeometry args={[0.06, 16]} />
@@ -341,6 +425,20 @@ export const Badan: React.FC<BadanProps> = ({
                   </mesh>
                 ))
               : null}
+            {baju.pita ? (
+              <group position={[0, KEPALA * 1.27, -0.05]}>
+                {([-1, 1] as const).map((sisi) => (
+                  <mesh key={sisi} position={[sisi * 0.115, 0.01, 0]} rotation={[0, 0, sisi * 0.35]} castShadow>
+                    <boxGeometry args={[0.19, 0.13, 0.06]} />
+                    <meshStandardMaterial color={baju.pita} roughness={0.6} />
+                  </mesh>
+                ))}
+                <mesh castShadow>
+                  <boxGeometry args={[0.05, 0.06, 0.06]} />
+                  <meshStandardMaterial color={baju.pita} roughness={0.6} />
+                </mesh>
+              </group>
+            ) : null}
             {baju.jepit ? (
               <mesh position={[KEPALA * 0.42, KEPALA * 0.85, KEPALA * 0.2]} rotation={[0, Math.PI / 2, 0]}>
                 <circleGeometry args={[0.045, 5]} />
