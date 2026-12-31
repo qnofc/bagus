@@ -1,33 +1,27 @@
-# Gaya tokoh TOKEKK VERSE
+# Tokoh TOKEKK VERSE
 
-Aturan tokoh lengkap ada di `docs/aturan.md` bagian 6-8. File ini menambahkan acuan gaya dari
-5 gambar referensi yang Bagas kirim 31 Des 2026 (`docs/referensi_karakter/ref_karakter_1-5.jpg`).
+Aturan tokoh lengkap ada di `docs/aturan.md` bagian 6-8 dan bagian Revisi.
 
-## Yang diambil dari referensi (gaya saja)
-- Avatar kotak gaya Roblox bertepi sedikit halus, kepala besar.
-- Rambut **helai berlapis yang mengembang** (acak/berantakan, jambul di atas), poni tidak menutup mata.
-  Di kode: `gayaRambut: 'acak' | 'panjang' | 'pendek'` di `<Badan>`.
-- **Kacamata bulat bingkai tipis** sering dipakai. Di kode: `kacamata`.
-- Muka lembut ala anime: mata gelap besar dengan titik kilau, mulut kecil, **pipi semu merah**
-  (`pipiMerah`, default hidup).
-- Pakaian streetwear dominan hitam, putih, abu: jaket, kemeja, celana lebar, celana kotak-kotak,
-  sepatu putih tebal, rantai. Palet warga di `Warga.tsx` sebagian besar hitam/putih/abu.
+## Revisi Bagas 31 Des 2026: tokohnya adalah gambar referensi
+Lima gambar di `docs/referensi_karakter/ref_karakter_1-5.jpg` **adalah** tokohnya, tinggal dianimasikan.
+**Jangan membuat tokoh baru.** Di kode: `TOKOH_REFERENSI` dan `<TokohRef nomor={1..5} />` di
+`remotion3d/src/tokoh/Pemain.tsx`. Lembar banding (referensi di kiri, render di kanan) dibuat dari
+komposisi `Pratinjau` adegan 11-15.
 
-## Yang TIDAK diambil (aturan Bagas lebih ketat)
-- **Logo merek dan gambar berlisensi** (logo olahraga, motif kartun berlisensi, emblem sekolah): tidak
-  ditiru. Pakai motif sendiri.
-- **Rok pendek dan paha terbuka** (gambar 3): tokoh cewek tetap pakai celana panjang atau rok panjang,
-  aurat tertutup, `rokAman()` (syarat kirim).
-- **Kemeja terbuka** (gambar 4): hanya untuk tokoh laki-laki dan harus ada baju dalam.
-- **Tangan kotak tanpa capit** di referensi: semua tokoh TETAP tangan capit huruf C (aturan 6).
-- Tato, aksesori salib/tanduk: tidak dipakai kecuali Bagas minta.
-- **"Aku" tidak berubah**: rambut hitam panjang, jepit bintang oranye, kaos hitam logo tokek, lengan
-  garis-garis, celana jin, sepatu biru putih. Kacamata atau gaya lain untuk "aku" hanya kalau Bagas
-  menyetujui perubahan tokoh (aturan 19).
+| No | Gambar | Yang ditiru | Yang diganti (syarat tetap) |
+| --- | --- | --- | --- |
+| 1 | ref_karakter_1 | rambut hitam acak, kacamata kotak, kulit terang, jaket hitam bergaris putih di lengan, celana hitam bermotif, sepatu hitam | logo merek di dada dihapus; tiga garis merek jadi dua garis; motif kartun berlisensi di celana jadi bintang merah muda dan putih |
+| 2 | ref_karakter_2 | rambut putih acak, kacamata bulat, kemeja seragam putih berkerah, dasi biru, celana putih | emblem sekolah, jepit dan motif salib dihapus |
+| 3 | ref_karakter_3 | cewek, rambut hitam panjang, pita hitam besar, jepit putih, kacamata bulat, pipi merah, kulit putih, kaos hitam, sepatu bot hitam | tulisan di kaos dihapus; rok pendek jadi **rok panjang**, kaki tertutup stoking hitam |
+| 4 | ref_karakter_4 | rambut abu-perak acak, mata biru setengah terpejam, kemeja hitam terbuka, lengan digulung, celana hitam robek, rantai perak, sepatu putih tebal | kemeja terbuka diberi **baju dalam putih**; tato dan aksesori salib/tanduk di kepala dihapus |
+| 5 | ref_karakter_5 | rambut hitam acak lebat, kacamata kotak, rompi abu terbuka di atas kaos gelap, lengan hitam, kalung perak, celana kotak-kotak, sepatu putih | gambar di kaos diganti polos |
 
-## Penerapan sekarang
-- `BAJU_BAGAS_CONTOH`: jaket hitam lengan garis, celana abu, sepatu putih, kacamata, rambut acak.
-  Baju Bagas tetap ganti tiap episode.
-- Warga: rambut acak/pendek, sebagian berkacamata, palet monokrom + sedikit warna supaya kota ramai.
-- Keluarga "aku" (oranye + garis hitam putih) dan keluarga Bagas (dongker, marun, emas, kerudung,
-  blangkon, kebaya) mengikuti aturan 6, belum dibuat sebagai preset.
+Semua tokoh tetap: badan kotak tinggi 1,3 satuan, tangan capit huruf C tanpa jari, rambut helai bergerak.
+
+## Belum diputuskan
+- Referensi mana yang jadi "aku" dan mana yang Bagas (aturan 6 masih menulis "aku" dengan jepit bintang
+  oranye dan kaos logo tokek). Preset lama `BAJU_AKU` dan `BAJU_BAGAS_CONTOH` belum diubah sampai Bagas menjawab.
+- Maskot Tokek ditunda Bagas; tidak ditampilkan.
+
+## Figuran
+`<Warga>` dan `<Sekitar>` tetap dipakai untuk latar ramai (aturan 1 dan 6). Mereka bukan tokoh cerita.

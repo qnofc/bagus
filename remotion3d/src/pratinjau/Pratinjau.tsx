@@ -1,7 +1,8 @@
-// Komposisi PRATINJAU: gambar diam untuk melihat tampilan tokoh dan latar sebelum episode.
-// BUKAN episode. Pilih adegan lewat props: npx remotion still src/index.ts Pratinjau out/x.png --props='{"adegan":1}'
-// 1 jalan kota (gambar lebar)  2 aku, Bagas, cewek pita di taman  3 warga ramai bereaksi
-// 4 muka dekat "aku"  5 muka dekat Bagas  6 kampung  7 dua cowok usulan di taman
+// Komposisi PRATINJAU: gambar diam untuk melihat tokoh dan latar sebelum episode. BUKAN episode.
+// Pilih adegan lewat props: npx remotion still src/index.ts Pratinjau out/x.png --props='{"adegan":1}'
+// Tokoh = 5 gambar referensi Bagas (TokohRef nomor 1-5), revisi 31 Des 2026: jangan buat tokoh baru.
+// 1 tokoh ref 1-3 di taman  2 tokoh ref 4-5 di taman  3 jalan kota lebar  4 warga ramai bereaksi
+// 5 muka dekat ref 3  6 muka dekat ref 4  7 kampung  11-15 satu tokoh utuh (untuk dibandingkan dengan gambar referensinya)
 // Maskot Tokek sengaja tidak ditampilkan: masih ditunda Bagas (31 Des 2026).
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
@@ -9,10 +10,9 @@ import {CanvasTexture, RepeatWrapping, SRGBColorSpace} from 'three';
 import {muatFont, pakaiKunci, rokAman} from '../kunci';
 import {Dunia, KameraNyata, Panggung} from '../r3/DuniaBaru';
 import {Kamera, TitikKamera} from '../r3/Kamera';
-import {Pemain} from '../tokoh/Pemain';
+import {TokohRef} from '../tokoh/Pemain';
 import {Warga} from '../tokoh/Warga';
 import {Lalang} from '../tokoh/Lalang';
-import {Baju} from '../tokoh/Badan';
 import {NamaGestur} from '../tokoh/gestur';
 import {Awan, Pohon, Ruko, Rumput, Tanah} from '../latar/Latar';
 import {Watermark} from '../ui/Watermark';
@@ -23,50 +23,6 @@ rokAman();
 muatFont();
 
 export type PratinjauProps = {adegan: number};
-
-// ---------- tokoh usulan dari gambar referensi Bagas (gaya saja, tanpa logo/merek) ----------
-/** Bagas versi referensi: jaket hitam lengan garis putih, celana kotak abu, sepatu putih. */
-const BAJU_BAGAS: Baju = {
-  kulit: '#f1d6b8',
-  rambut: '#121014',
-  kaos: '#18181b',
-  lengan: '#e8e8e8',
-  celana: '#55555c',
-  motifCelana: 'kotak',
-  sepatu: '#f2f2f2',
-  sepatuSol: '#cfcfcf',
-};
-/** Cowok rambut putih: kemeja putih, kerah, dasi biru (tanpa emblem dan salib). */
-const BAJU_RAMBUT_PUTIH: Baju = {
-  kulit: '#f3d4b2',
-  rambut: '#eeeeee',
-  kaos: '#f4f4f4',
-  kerah: '#ffffff',
-  dasi: '#3557a8',
-  celana: '#e2e2e2',
-  sepatu: '#2a2a2a',
-  sepatuSol: '#f0f0f0',
-};
-/** Cowok rambut abu: kemeja hitam terbuka DENGAN baju dalam putih, celana hitam, sepatu putih. */
-const BAJU_RAMBUT_ABU: Baju = {
-  kulit: '#e9c7a2',
-  rambut: '#a9a7ad',
-  kaos: '#141416',
-  bajuDalam: '#f0f0f0',
-  celana: '#1b1b1e',
-  sepatu: '#f2f2f2',
-  sepatuSol: '#d8d8d8',
-};
-/** Cewek pita hitam: kaos hitam, ROK PANJANG hitam, kaki tertutup, sepatu bot hitam. */
-const BAJU_CEWEK_PITA: Baju = {
-  kulit: '#f6e2d4',
-  rambut: '#111013',
-  kaos: '#1a1a1d',
-  celana: '#1a1a1d',
-  rok: '#1f1f23',
-  sepatu: '#151517',
-  pita: '#4a4a55', // sedikit lebih terang dari rambut supaya bentuk pita terbaca
-};
 
 // ---------- bahan latar tambahan untuk pratinjau ----------
 const useTeksturTanah = () =>
@@ -330,116 +286,115 @@ const JalanKota: React.FC = () => (
 
 type Susunan = {jam: JamCerita; jalur: TitikKamera[]; isi: React.ReactNode};
 
+const Taman: React.FC = () => (
+  <>
+    <Lapangan />
+    <Rumput jumlah={260} luas={18} />
+    {[-6, -3.5, -1, 1.5, 4, 6.5].map((x, i) => (
+      <Pohon key={x} posisi={[x, 0, -5.5 - (i % 2) * 2]} tinggi={3 + (i % 3) * 0.4} benih={i + 1} />
+    ))}
+    <Ruko posisi={[-3, 0, -13]} warna="#e8d9bf" />
+    <Ruko posisi={[2, 0, -14]} warna="#d7e3e8" />
+    <Kios posisi={[3.2, 0, -3.5]} arah={-0.5} terpal="#e07a2a" />
+    <Motor posisi={[-2.6, 0, -2.5]} arah={0.6} warna="#2f62b8" />
+    <WargaBereaksi
+      daftar={[
+        {x: -2.9, z: -4.2, benih: 401, muka: 'senang', gestur: 'Angguk mantap'},
+        {x: 2.4, z: -6, benih: 402, muka: 'biasa'},
+        {x: -1.2, z: -8, benih: 403, muka: 'kaget', gestur: 'Aku?'},
+        {x: 1.1, z: -9, benih: 404, muka: 'senang'},
+      ]}
+      hadap={[0, 0]}
+    />
+    <Awan jumlah={6} />
+  </>
+);
+
 const susunan = (adegan: number): Susunan => {
+  if (adegan >= 11 && adegan <= 15) {
+    // satu tokoh utuh menghadap kamera, untuk lembar banding dengan gambar referensinya
+    const n = (adegan - 10) as 1 | 2 | 3 | 4 | 5;
+    return {
+      jam: 'siang',
+      jalur: [{frame: 0, posisi: [0, 0.85, 3.1], lihat: [0, 0.78, 0], fov: 36}],
+      isi: (
+        <>
+          <Taman />
+          <TokohRef nomor={n} posisi={[0, 0, 0]} muka="biasa" benih={n * 3} />
+        </>
+      ),
+    };
+  }
   switch (adegan) {
     case 2:
-      // tiga tokoh di taman siang: cewek pita (usulan), Bagas, "aku"
-      return {
-        jam: 'siang',
-        jalur: [{frame: 0, posisi: [0, 0.95, 5.6], lihat: [0, 1.3, 0], fov: 40}],
-        isi: (
-          <>
-            <Lapangan />
-            <Rumput jumlah={260} luas={18} />
-            {[-6, -3.5, -1, 1.5, 4, 6.5].map((x, i) => (
-              <Pohon key={x} posisi={[x, 0, -5.5 - (i % 2) * 2]} tinggi={3 + (i % 3) * 0.4} benih={i + 1} />
-            ))}
-            <Ruko posisi={[-3, 0, -13]} warna="#e8d9bf" />
-            <Ruko posisi={[2, 0, -14]} warna="#d7e3e8" />
-            <Kios posisi={[3.2, 0, -3.5]} arah={-0.5} terpal="#e07a2a" />
-            <Motor posisi={[-2.6, 0, -2.5]} arah={0.6} warna="#2f62b8" />
-            <WargaBereaksi
-              daftar={[
-                {x: -2.9, z: -4.2, benih: 401, muka: 'senang', gestur: 'Angguk mantap'},
-                {x: 2.4, z: -6, benih: 402, muka: 'biasa'},
-                {x: -1.2, z: -8, benih: 403, muka: 'kaget', gestur: 'Aku?'},
-                {x: 1.1, z: -9, benih: 404, muka: 'senang'},
-              ]}
-              hadap={[0, 0]}
-            />
-            <Awan jumlah={6} />
-            <Pemain siapa="lain" baju={BAJU_CEWEK_PITA} cewek rambutPanjang kacamata posisi={[-0.8, 0, 0]} arah={0.15} muka="senang" benih={5} />
-            <Pemain siapa="aku" posisi={[0, 0, 0.2]} muka="senang" benih={2} gerakan={[{nama: 'Sini sini', mulai: 1.0, kuat: 0.6}]} />
-            <Pemain siapa="bagas" baju={BAJU_BAGAS} gayaRambut="acak" posisi={[0.8, 0, 0]} arah={-0.15} muka="biasa" benih={4} gerakan={[{nama: 'Angguk mantap', mulai: 1.2, kuat: 0.5}]} />
-          </>
-        ),
-      };
-    case 7:
-      // dua cowok usulan dari referensi: rambut putih kemeja dasi, rambut abu kemeja terbuka + baju dalam
       return {
         jam: 'siang',
         jalur: [{frame: 0, posisi: [0, 0.95, 4.6], lihat: [0, 1.3, 0], fov: 40}],
         isi: (
           <>
-            <Lapangan />
-            <Rumput jumlah={260} luas={18} />
-            {[-6, -3.5, -1, 1.5, 4, 6.5].map((x, i) => (
-              <Pohon key={x} posisi={[x, 0, -5.5 - (i % 2) * 2]} tinggi={3 + (i % 3) * 0.4} benih={i + 1} />
-            ))}
-            <Ruko posisi={[-3, 0, -13]} warna="#e8d9bf" />
-            <Ruko posisi={[2, 0, -14]} warna="#d7e3e8" />
-            <Kios posisi={[3.2, 0, -3.5]} arah={-0.5} terpal="#e07a2a" />
-            <Motor posisi={[-2.6, 0, -2.5]} arah={0.6} warna="#2f62b8" />
-            <WargaBereaksi
-              daftar={[
-                {x: -2.9, z: -4.2, benih: 401, muka: 'senang', gestur: 'Angguk mantap'},
-                {x: 2.4, z: -6, benih: 402, muka: 'biasa'},
-                {x: -1.2, z: -8, benih: 403, muka: 'kaget', gestur: 'Aku?'},
-                {x: 1.1, z: -9, benih: 404, muka: 'senang'},
-              ]}
-              hadap={[0, 0]}
-            />
-            <Awan jumlah={6} />
-            <Pemain siapa="lain" baju={BAJU_RAMBUT_PUTIH} gayaRambut="acak" kacamata posisi={[-0.45, 0, 0]} arah={0.15} muka="biasa" benih={7} />
-            <Pemain siapa="lain" baju={BAJU_RAMBUT_ABU} gayaRambut="acak" posisi={[0.45, 0, 0]} arah={-0.15} muka="licik" benih={9} gerakan={[{nama: 'Tunjuk tegas', mulai: 1.0, kuat: 0.5}]} />
+            <Taman />
+            <TokohRef nomor={4} posisi={[-0.45, 0, 0]} arah={0.15} muka="biasa" benih={9} />
+            <TokohRef nomor={5} posisi={[0.45, 0, 0]} arah={-0.15} muka="senang" benih={11} gerakan={[{nama: 'Angguk mantap', mulai: 1.1, kuat: 0.5}]} />
           </>
         ),
       };
-    case 3: {
-      // gambar lebar agak tinggi: warga ramai bereaksi ke "aku"
-      const warga = kerumunan(20, 13, 2.0, -7, 1.6, (x, z) => Math.hypot(x - 0.2, z - 0.2) < 1.4 || (z > -0.9 && x > -1.6));
+    case 3:
+      return {
+        jam: 'siang',
+        jalur: [{frame: 0, posisi: [0.3, 1.0, 4.3], lihat: [0, 1.4, -2], fov: 50}],
+        isi: (
+          <>
+            <JalanKota />
+            <TokohRef nomor={3} posisi={[0.45, 0, 0.6]} arah={-0.2} muka="senang" benih={2} gerakan={[{nama: 'Sini sini', mulai: 1.0, kuat: 0.6}]} />
+            <TokohRef nomor={1} posisi={[-0.5, 0, 0.8]} arah={0.4} muka="biasa" benih={4} />
+            <TokohRef nomor={5} posisi={[-1.4, 0, -1.2]} arah={0.5} muka="senang" benih={11} />
+            <TokohRef nomor={4} posisi={[1.3, 0, -1.6]} arah={-0.5} muka="biasa" benih={9} />
+            <WargaBereaksi daftar={kerumunan(10, 7, 2.0, -9, -2.6, (x) => Math.abs(x) < 0.9)} hadap={[0, 0.6]} />
+            <Lalang jumlah={3} z={-8} durasi={4} />
+          </>
+        ),
+      };
+    case 4: {
+      const warga = kerumunan(18, 13, 2.0, -7, 1.6, (x, z) => Math.hypot(x - 0.2, z - 0.2) < 1.4 || (z > -0.9 && x > -1.6));
       return {
         jam: 'siang',
         jalur: [{frame: 0, posisi: [1.6, 2.5, 4.9], lihat: [0, 1.0, -2.4], fov: 46}],
         isi: (
           <>
             <JalanKota />
-            <Pemain siapa="aku" posisi={[0.2, 0, 0.2]} muka="senang" benih={2} gerakan={[{nama: 'Kepal menang', mulai: 1.0, kuat: 0.8}]} />
-            <Pemain siapa="bagas" baju={BAJU_BAGAS} posisi={[-0.6, 0, 0.5]} arah={0.9} muka="kaget" benih={4} gerakan={[{nama: 'Aku?', mulai: 1.0, kuat: 0.6}]} />
+            <TokohRef nomor={2} posisi={[0.2, 0, 0.2]} muka="senang" benih={7} gerakan={[{nama: 'Kepal menang', mulai: 1.0, kuat: 0.8}]} />
+            <TokohRef nomor={1} posisi={[-0.6, 0, 0.5]} arah={0.9} muka="kaget" benih={4} gerakan={[{nama: 'Aku?', mulai: 1.0, kuat: 0.6}]} />
             <WargaBereaksi daftar={warga} hadap={[0.2, 0.2]} />
             <Lalang jumlah={3} z={-9} durasi={4} />
           </>
         ),
       };
     }
-    case 4:
-      // muka dekat "aku" (momen penting)
+    case 5:
       return {
         jam: 'siang',
         jalur: [{frame: 0, posisi: [0.55, 1.12, 2.15], lihat: [0, 1.0, 0], fov: 34}],
         isi: (
           <>
             <JalanKota />
-            <Pemain siapa="aku" posisi={[0, 0, 0]} arah={0.1} muka="senang" benih={2} />
+            <TokohRef nomor={3} posisi={[0, 0, 0]} arah={0.1} muka="senang" benih={2} />
             <WargaBereaksi daftar={kerumunan(10, 21, 2.0, -7, -2, () => false)} hadap={[0, 0]} />
           </>
         ),
       };
-    case 5:
-      // muka dekat Bagas, kaget
+    case 6:
       return {
         jam: 'siang',
-        jalur: [{frame: 0, posisi: [-0.25, 1.12, 2.2], lihat: [0, 1.0, 0], fov: 34}],
+        jalur: [{frame: 0, posisi: [-0.4, 1.12, 2.15], lihat: [0, 1.0, 0], fov: 34}],
         isi: (
           <>
             <JalanKota />
-            <Pemain siapa="bagas" baju={BAJU_BAGAS} posisi={[0, 0, 0]} arah={-0.1} muka="kaget" benih={4} />
+            <TokohRef nomor={4} posisi={[0, 0, 0]} arah={-0.1} muka="biasa" benih={9} />
             <WargaBereaksi daftar={kerumunan(10, 23, 2.0, -7, -2, () => false)} hadap={[0, 0]} />
           </>
         ),
       };
-    case 6:
-      // kampung pagi: jalan tanah, gubuk, gunung, sedikit orang
+    case 7:
       return {
         jam: 'siang',
         jalur: [{frame: 0, posisi: [0.6, 1.0, 4.4], lihat: [0, 1.35, -2], fov: 50}],
@@ -455,8 +410,8 @@ const susunan = (adegan: number): Susunan => {
             ))}
             <Rumput jumlah={320} luas={18} />
             <Awan jumlah={6} />
-            <Pemain siapa="aku" posisi={[0.35, 0, 0.6]} arah={0} muka="senang" benih={2} gerakan={[{nama: 'Sini sini', mulai: 1.0, kuat: 0.6}]} />
-            <Pemain siapa="bagas" baju={BAJU_BAGAS} posisi={[-0.45, 0, 0.8]} arah={0.35} muka="senang" benih={4} />
+            <TokohRef nomor={2} posisi={[0.35, 0, 0.6]} muka="senang" benih={7} gerakan={[{nama: 'Sini sini', mulai: 1.0, kuat: 0.6}]} />
+            <TokohRef nomor={5} posisi={[-0.45, 0, 0.8]} arah={0.35} muka="senang" benih={11} />
             <WargaBereaksi
               daftar={[
                 {x: -2.2, z: -2.6, benih: 301, muka: 'senang', gestur: 'Angguk mantap'},
@@ -470,17 +425,15 @@ const susunan = (adegan: number): Susunan => {
       };
     case 1:
     default:
-      // jalan kota sore, gambar lebar badan utuh
       return {
         jam: 'siang',
-        jalur: [{frame: 0, posisi: [0.3, 1.0, 4.3], lihat: [0, 1.4, -2], fov: 50}],
+        jalur: [{frame: 0, posisi: [0, 0.95, 5.6], lihat: [0, 1.3, 0], fov: 40}],
         isi: (
           <>
-            <JalanKota />
-            <Pemain siapa="aku" posisi={[0.4, 0, 0.6]} arah={-0.2} muka="senang" benih={2} gerakan={[{nama: 'Sini sini', mulai: 1.0, kuat: 0.6}]} />
-            <Pemain siapa="bagas" baju={BAJU_BAGAS} posisi={[-0.5, 0, 0.8]} arah={0.4} muka="senang" benih={4} />
-            <WargaBereaksi daftar={kerumunan(12, 7, 2.0, -9, -1.2, (x) => Math.abs(x) < 0.9)} hadap={[0, 0.6]} />
-            <Lalang jumlah={3} z={-8} durasi={4} />
+            <Taman />
+            <TokohRef nomor={1} posisi={[-0.8, 0, 0]} arah={0.15} muka="biasa" benih={4} />
+            <TokohRef nomor={3} posisi={[0, 0, 0.2]} muka="senang" benih={2} gerakan={[{nama: 'Sini sini', mulai: 1.0, kuat: 0.6}]} />
+            <TokohRef nomor={2} posisi={[0.8, 0, 0]} arah={-0.15} muka="biasa" benih={7} />
           </>
         ),
       };
