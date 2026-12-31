@@ -1,4 +1,4 @@
-// Komposisi uji: memastikan mesin siap (tokoh kotak, si Tokek, latar, cahaya sore,
+// Komposisi uji: memastikan mesin siap (tokoh kotak, latar, cahaya sore,
 // KameraNyata, subtitle per kata, watermark). BUKAN episode.
 import React from 'react';
 import {AbsoluteFill, useVideoConfig} from 'remotion';
@@ -6,7 +6,6 @@ import {muatFont, pakaiKunci, rokAman} from '../kunci';
 import {Dunia, KameraNyata, Panggung} from '../r3/DuniaBaru';
 import {Kamera} from '../r3/Kamera';
 import {Pemain} from '../tokoh/Pemain';
-import {SiTokek} from '../tokoh/SiTokek';
 import {Sekitar} from '../tokoh/Sekitar';
 import {Lalang} from '../tokoh/Lalang';
 import {Awan, Pohon, Ruko, Rumput, Tanah} from '../latar/Latar';
@@ -48,9 +47,7 @@ export const Contoh: React.FC = () => {
           muka="licik"
           jalan={{dari: [0, 0], ke: [0.9, 0.4], mulai: 3.5, selesai: 5.2}}
           gerakan={[{nama: 'Sini sini', mulai: 1.2, kuat: 0.6}, {nama: 'Kepal menang', mulai: 5.2, kuat: 0.7}]}
-        >
-          <SiTokek skala={1.1} />
-        </Pemain>
+        />
         <Pemain
           siapa="bagus"
           posisi={[-1.1, 0, 0.3]}

@@ -90,7 +90,7 @@ def main() -> None:
           f"Lihat {len(lembar)} lembar kontak dan energi.png. Bingkai merah ditandai alat.", "",
           "## Temuan alat", ""] + ([f"- {t}" for t in temuan] or ["- Tidak ada."]) + [
           "", "## Temuan pemeriksa kedua (isi di sini, lalu bereskan semuanya)", "",
-          "- [ ] Tembus (badan, tangan, rambut, baju, benda, kendaraan, si Tokek)",
+          "- [ ] Tembus (badan, tangan, rambut, baju, benda, kendaraan)",
           "- [ ] Telapak melayang atau tergeser",
           "- [ ] Sendi menyentak",
           "- [ ] Ada yang mematung",

@@ -21,7 +21,7 @@ Lembar banding (referensi kiri, render kanan): komposisi `Pratinjau` adegan 11-1
 
 ## Belum diputuskan
 - Sudah dijawab Bagus 31 Des: "aku" = ref 3 (cewek), Bagus = ref 2 (cowok rambut putih). Preset lama `BAJU_AKU` dan `BAJU_BAGUS_CONTOH` belum diganti di kode; ref 2 juga belum disamakan dengan revisi "persis gambar".
-- Maskot Tokek ditunda Bagus; tidak ditampilkan.
+- Hewan pendamping belum dipilih Bagus; tidak ditampilkan.
 
 ## Figuran
 `<Warga>` dan `<Sekitar>` tetap dipakai untuk latar ramai (aturan 1 dan 6). Mereka bukan tokoh cerita.

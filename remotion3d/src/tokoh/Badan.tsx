@@ -72,7 +72,7 @@ export type BadanProps = {
   pose?: string; // diperiksa terhadap daftar pose terlarang
   benih?: number; // supaya kedip & napas tiap tokoh tidak serempak
   muka?: 'biasa' | 'senang' | 'kaget' | 'sedih' | 'licik';
-  children?: React.ReactNode; // benda yang ditempel di atas kepala (mis. SiTokek)
+  children?: React.ReactNode; // benda yang ditempel di atas kepala
 };
 
 const T = TOKOH.tinggi;
@@ -766,7 +766,6 @@ export const Badan: React.FC<BadanProps> = ({
                 <meshStandardMaterial color={baju.jepit} roughness={0.4} side={2} />
               </mesh>
             ) : null}
-            {/* tempat menaruh SiTokek di atas kepala: kaki napak di ubun-ubun */}
             {baju.halo ? (
               <mesh position={[0, KEPALA * 1.28, 0]} rotation={[Math.PI / 2 - 0.15, 0, 0]}>
                 <torusGeometry args={[0.13, 0.004, 6, 32]} />

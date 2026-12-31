@@ -32,22 +32,19 @@ Tiap revisi Bagus ditulis di bagian "Revisi" paling bawah, lalu aturan lama yang
 | 3. Cara cari ide | Channel acuan pilihan Bagus | pizzahub_roblox, DesaRawaBisu, nyarismasukakal, BaraBloxRA, PloxBoxID, Itik, Hanz. Ambil topik dan caranya saja, "jangan kamu telan mentah mentah". |
 | 4. Cara buat naskah | Langkah 1: tulis momen paling lucu dulu | Isi di kepala naskah: kejadiannya, kalimatnya, dan lelucon awal yang memasangnya. Contoh: "Ayah dulu nembak Ibu lewat chat. Yang balas malah Kakek." lalu penutup "Ayah dulu sama Kakek cuma seminggu." |
 | 4. Cara buat naskah | Langkah 2: tentukan tempat dan tokoh | Tempat baru yang belum pernah dipakai, siapa saja yang tampil, dan kalimat mana yang diucapkan Bagus karena suaranya beda. |
-| 4. Cara buat naskah | Langkah 3: susun pola cerita | Isi R1 sampai R11 di bawah menjadi baris cerita. Urutannya boleh digeser asal semuanya ada. |
-| 4. Cara buat naskah | Langkah 4: tulis tabel naskah | Tiap baris berisi narasi, arti Inggris, dan gambarnya. Tandai drone, one shot, ekspresi si Tokek, dan letak "tok kek". |
+| 4. Cara buat naskah | Langkah 3: susun pola cerita | Isi R1 sampai R5 di bawah menjadi baris cerita. Urutannya boleh digeser asal semuanya ada. |
+| 4. Cara buat naskah | Langkah 4: tulis tabel naskah | Tiap baris berisi narasi, arti Inggris, dan gambarnya. Tandai drone dan one shot. |
 | 4. Cara buat naskah | Langkah 5: rencana suara dan transisi | Tiap baris: suara tempat, SFX tiap gerakan penting, dan transisi beserta alasannya. |
 | 4. Cara buat naskah | Langkah 6: baca keras semuanya | Yang kaku, berbelit, atau terpotong-potong koma ditulis ulang. |
 | 4. Cara buat naskah | Langkah 7: jawab 12 pertanyaan cek | Jawab dengan bukti nomor baris atau kalimatnya, bukan "sudah". Tidak bisa dijawab berarti betulkan dulu, jangan dikirim. |
-| 4. Cara buat naskah | Langkah 8: kirim teks bersih | Kalimat saja, siap tempel: tanpa (jeda), (tok kek), titik tiga, nomor, atau catatan. Tunggu Bagus setuju sebelum merekam. |
+| 4. Cara buat naskah | Langkah 8: kirim teks bersih | Kalimat saja, siap tempel: tanpa (jeda), titik tiga, nomor, atau catatan. Tunggu Bagus setuju sebelum merekam. |
 | 4. Cara buat naskah | Target retensi | Kejar minimal 95%, sasarannya tetap 100%. |
 | 4. Cara buat naskah | Pembuka | Aturan kota lengkap dalam satu kalimat pendek: "Di kota ini, ...". Sekitar 9 kata, selesai paling lama 4 detik. Contoh: "Di kota ini tiap bilang otw langsung nyampe". |
 | 4. Cara buat naskah | R1: aturan kota aneh | Tergambar saat diucapkan. Masuk logika dan berlaku buat semua orang, bukan cuma "aku". |
 | 4. Cara buat naskah | R2: akibat naik 3 tingkat | Makin besar tiap tingkat, lalu satu contoh kocak dari warga. |
 | 4. Cara buat naskah | R3: "aku" beda sendiri | Ada yang kurang di hidupnya. Masalah "aku" langsung kelihatan sesudah kalimat pertama. |
 | 4. Cara buat naskah | R4: berbalik di tengah | Aturan kota memunculkan masalah baru dan akibatnya besar. |
-| 4. Cara buat naskah | R5: penutup punchline | Kejutan dari lelucon yang sudah dipasang di awal atau tengah. Videonya langsung putus sesudah kata terakhir: tanpa "tok kek", tanpa ekspresi tambahan, tanpa penjelasan. |
-| 4. Cara buat naskah | R6 sampai R9: empat momen si Tokek | R6 ikut aturan kota versi kecilnya. R7 kebiasaan hewannya punya arti, dipasang di awal dan dipakai di puncak. R8 diejek narator satu kali, mukanya disorot. R9 kena sial kocak dekat penutup. Leluconnya baru tiap episode. |
-| 4. Cara buat naskah | R10: "tok kek" | Cukup di dua bagian: diperkenalkan, lalu dipakai di puncak. Kalau bunyinya dihapus dan cerita tetap sama, bunyi itu tidak perlu. |
-| 4. Cara buat naskah | R11: reaksi si Tokek | Tiap dia disebut, disindir, atau ditanya, mukanya bereaksi. Tulis ekspresinya di naskah. |
+| 4. Cara buat naskah | R5: penutup punchline | Kejutan dari lelucon yang sudah dipasang di awal atau tengah. Videonya langsung putus sesudah kata terakhir: tanpa ekspresi tambahan, tanpa penjelasan. |
 | 4. Cara buat naskah | Fokus ke "aku" dan Bagus | Beri lelucon singkat tentang orang lain di awal, tapi jangan terlalu banyak orang lain. Ayah, ibu, kakek, dan nenek Bagus juga ikut tampil, bukan cuma keluarga "aku". |
 | 4. Cara buat naskah | Campuran rasa | Tiap cerita ada saat serius, lucu, dan percintaan "aku" dan Bagus. Tapi jangan melulu soal percintaan. |
 | 4. Cara buat naskah | Kalimat enak diucapkan | Bahasa sehari-hari, 5 sampai 12 kata, satu gagasan per kalimat. Baca keras semuanya. Orang lain yang laki-laki dewasa disebut "bapak-bapak", karena "bapak" saja terkesan bapak sendiri. |
@@ -71,11 +68,9 @@ Tiap revisi Bagus ditulis di bagian "Revisi" paling bawah, lalu aturan lama yang
 | 5. Suara dan narasi | Izin dan pilihan | Tiap mau generate atau mengulang: sebut kalimatnya, alasannya, dan biaya kreditnya, lalu tunggu izin. Kirim kedua versi dan tunggu Bagus memilih. |
 | 5. Suara dan narasi | Rekaman dipasang apa adanya | Jangan ubah nada atau tempo. |
 | 5. Suara dan narasi | Dari rekaman ke animasi | 1. Whisper membaca waktu mulai dan selesai tiap kata. 2. Dari situ dibuat gerak mulut. 3. Dibuat subtitle per kata. Gambar dan suara memakai angka waktu yang sama. |
-| 5. Suara dan narasi | "Tok kek" | Hanya rekaman asli kiriman Bagus (`episode/ditolak_dapat_uang/suara/tokek_asli_sekali.wav`). Narator jangan mengumumkan bunyinya. |
-| 5. Suara dan narasi | Jeda "tok kek" | Bunyi langsung sesudah kata terakhir, narator langsung masuk begitu bunyinya habis. Jeda yang disisipkan paling lama 0,15 detik. Yang terdengar, termasuk napas rekaman, paling lama 0,35 detik. |
 | 6. Tokoh dan baju | Bentuk semua tokoh | Avatar kotak gaya Roblox dan Minecraft bertepi sedikit halus, rambut helai yang ikut bergerak. Tinggi tokoh 1,3 satuan di dunia 3D. |
 | 6. Tokoh dan baju | Tangan | Semua tokoh memakai tangan capit bentuk huruf C, tanpa jari, di episode dan sampul. Angka ditunjukkan lewat benda atau teks. |
-| 6. Tokoh dan baju | "Aku" | Selalu cewek dewasa: rambut hitam panjang, jepit bintang oranye, kaos hitam berlogo tokek, lengan garis-garis, celana jin, sepatu biru putih. |
+| 6. Tokoh dan baju | "Aku" | Selalu cewek dewasa: rambut hitam panjang, jepit bintang oranye, kaos hitam, lengan garis-garis, celana jin, sepatu biru putih. |
 | 6. Tokoh dan baju | Pembawaan "aku" | Imut, lucu, jahil, genit, centil: kedip sebelah, melet, senyum licik, pura-pura polos. Tidak vulgar atau sensual. Versi SD dan SMP jadi anak biasa yang polos. |
 | 6. Tokoh dan baju | Baju Bagus | Berganti tiap episode, jangan melulu jas. |
 | 6. Tokoh dan baju | Keluarga "aku" | Baju santai, warna oranye dan garis hitam putih. Ayah santai dan jahil. Ibu modis dan gampang gemas. Kakek sok gaul lalu encok. Nenek periang dan suka terkekeh. |
@@ -85,20 +80,7 @@ Tiap revisi Bagus ditulis di bagian "Revisi" paling bawah, lalu aturan lama yang
 | 6. Tokoh dan baju | Aurat cewek tertutup (syarat kirim) | Perut, badan, dan celana dalam tidak pernah terlihat, di sampul juga. Kaki dan paha mengikuti gambar referensi tokohnya (revisi 31 Des 2026: ref 3 memakai rok pendek seperti gambarnya). Baju sobek atau kancing lepas hanya untuk laki-laki; tanpa baju dalam hanya kalau begitu di gambar referensinya (ref 4). Melanggar berarti video tidak dikirim. |
 | 6. Tokoh dan baju | Rok tidak pernah terbuka (syarat kirim) | Berlaku di semua pose, semua sudut, figuran, dan sampul. Boleh duduk asal roknya dipanjangkan. Di kode: `rokAman()` di baris pertama episode. |
 | 6. Tokoh dan baju | Pose cewek yang dihindari | Tiduran, tengkurap, mengangkang, membungkuk ke arah kamera, dan kamera dari bawah ke arah rok. TikTok paling ketat soal ini. |
-| 7. Si Tokek dan ekspresinya | Maskot, selalu ada | Di atas kepala "aku" atau jalan sendiri. Kalau di pundak atau tangan, kakinya harus napak, jangan ngambang. Bentuk dan suara aslinya tetap, dan dia tidak pernah bicara. |
-| 7. Si Tokek dan ekspresinya | Gerak tokek asli | Jalan menyilang, badan meliuk, ekor terangkat dan berayun, kepala menoleh, menjilat mata, ujung lidah lancip, mata berkedip. |
-| 7. Si Tokek dan ekspresinya | Hanya 30 ekspresi kiriman Bagus | Ekspresi yang sama tidak diulang dalam satu episode. Tiap ekspresi memakai SFX miliknya sendiri di `aset_sfx/tokek/`. |
-| 7. Si Tokek dan ekspresinya | Kabar baik, dapat sesuatu | Senang, Semangat, Bintang, Hype, Menang, Melayang. |
-| 7. Si Tokek dan ekspresinya | Lelucon, orang lain kena sial | Tertawa, Kedip, Licik, Merencana. |
-| 7. Si Tokek dan ekspresinya | Dipuji | PD, Bangga, Malu, Terharu. |
-| 7. Si Tokek dan ekspresinya | Dihina atau disamakan dengan sesuatu | Tsundere, Marah, Menangis. |
-| 7. Si Tokek dan ekspresinya | Dituduh, padahal memang dia | Gugup, Cemas. |
-| 7. Si Tokek dan ekspresinya | Kabar mendadak atau membingungkan | Kaget, Syok, Bingung, Pusing. |
-| 7. Si Tokek dan ekspresinya | Disuruh atau bosan | Ngantuk, Menguap, Loyo, Pasrah, Putus Asa. |
-| 7. Si Tokek dan ekspresinya | Dimanja atau masalahnya selesai | Manja, Lega. |
-| 7. Si Tokek dan ekspresinya | Asal SFX pilihan Bagus | ElevenLabs A: PD, Menangis, Marah, Tsundere, Semangat, Ngantuk, Pusing, Licik, Lega, Pasrah, Putus Asa, Hype, Manja. ElevenLabs B: Malu, Kaget, Syok, Menguap, Bingung, Bangga. Sisanya buatan sendiri. |
-| 7. Si Tokek dan ekspresinya | Waktu ekspresi | Mulai tepat sesudah kata yang menyindir selesai. Kalau dijawab "tok kek", suara dulu baru ekspresi, dan ekspresinya lanjut di bawah kalimat berikutnya. |
-| 7. Si Tokek dan ekspresinya | Supaya terbaca di HP | Lebar kepala minimal 310 piksel dan ditahan 1,15 detik. Satu reaksi utama per episode: 390 piksel dan 1,8 detik, kamera mendekat. |
+| 7. Hewan pendamping | Belum dipilih | Maskot hewan yang lama, bunyinya, dan ekspresinya dihapus (Bagus, 31 Des 2026). Penggantinya belum dipilih Bagus, jadi jangan menampilkan hewan atau menulis perannya di naskah sampai dia memilih. |
 | 8. Gerak, gestur, dan muka | Takaran yang disetujui Bagus | Patokannya "Contoh 2, 15 detik Cuma Ibu versi 3" ("Pas, lanjut versi 3", 31 Des 2026). Berlaku di semua episode. |
 | 8. Gerak, gestur, dan muka | Satu gestur tiap kejadian, lalu ditahan | Tahan posenya sekitar 1 detik. Yang mendengarkan hanya bernapas, berkedip, dan menoleh. |
 | 8. Gerak, gestur, dan muka | Goyangan badan saat diam: 0,3 | `GOYANG` 0.3: badan cuma oleng tipis, 30% dari ayunan penuhnya. |
@@ -113,7 +95,7 @@ Tiap revisi Bagus ditulis di bagian "Revisi" paling bawah, lalu aturan lama yang
 | 8. Gerak, gestur, dan muka | Muka nyengir panik dilarang | Mata bulat putih, pupil kecil, senyum lebar gigi kotak-kotak. Jangan dipakai di mana pun. |
 | 8. Gerak, gestur, dan muka | Gestur anime Jepang | Cari dulu contohnya di internet, pakai secukupnya. Gestur kocak yang sama hanya sekali per episode. |
 | 8. Gerak, gestur, dan muka | Mulut | Bergerak hanya saat tokohnya sendiri bicara. Waktu narator bercerita, semua mulut diam. |
-| 8. Gerak, gestur, dan muka | Tidak boleh tembus | Badan, tangan, rambut, baju, benda, kendaraan, dan si Tokek. Duduk, naik, memegang, menelepon, dan memeluk dicek dari 6 sudut. |
+| 8. Gerak, gestur, dan muka | Tidak boleh tembus | Badan, tangan, rambut, baju, benda, dan kendaraan. Duduk, naik, memegang, menelepon, dan memeluk dicek dari 6 sudut. |
 | 8. Gerak, gestur, dan muka | Kaki dan benda | Telapak menapak, tidak melayang atau tergeser. Benda tidak muncul, hilang, atau pindah tangan mendadak. Berlutut direkam agak menyamping. |
 | 8. Gerak, gestur, dan muka | Gestur 1 sampai 10: salam | Membungkuk salam, Minta maaf dalam, Dogeza, Tepuk tangan memohon, Permisi lewat, Sini sini, Hus sana, Aku?, Hormat siap, Bungkuk berkali-kali. |
 | 8. Gerak, gestur, dan muka | Gestur 11 sampai 20: iya dan tidak | Tangan silang, Lingkaran besar, Bukan bukan, Geleng heboh, Angguk mantap, Siap bos, Entahlah, Memiringkan kepala, Berhenti, Tunjuk tegas. |
@@ -129,7 +111,7 @@ Tiap revisi Bagus ditulis di bagian "Revisi" paling bawah, lalu aturan lama yang
 | 9. Cara bikin animasi | Langkah 1: daftar kejadian | Tiap kalimat ditulis satu baris: detiknya, satu kejadian (benda atau orang berubah keadaan), satu perubahan muka, dan siapa yang harus utuh di layar. |
 | 9. Cara bikin animasi | Langkah 2: bagi adegan | Tulis detik mulai tiap potongan, jenis transisinya, siapa bicara di detik berapa, dan teks muncul di kata apa. Di repo semuanya di `src/<nama>/jadwal.ts`. |
 | 9. Cara bikin animasi | Langkah 3: bangun tempat | Susun tanah, bangunan, pohon, dan perabot. Bentuk dulu, baru bahan, baru cahaya. Benda baru dibuat di Blender lewat kode Python (`bpy`), lalu diringankan. |
-| 9. Cara bikin animasi | Langkah 4: taruh tokoh | Tentukan posisi, arah hadap, dan benda di tangan. Di repo: `<Pemain>` untuk tokoh utama, `<Warga>`, `<Sekitar>`, dan `<Lalang>` untuk figuran, `<SiTokek>` untuk tokek. |
+| 9. Cara bikin animasi | Langkah 4: taruh tokoh | Tentukan posisi, arah hadap, dan benda di tangan. Di repo: `<Pemain>` untuk tokoh utama, `<Warga>`, `<Sekitar>`, dan `<Lalang>` untuk figuran. |
 | 9. Cara bikin animasi | Langkah 5: gerak dasar | Napas, kedip, lirikan, dan pindah berat badan. Badan atas dan tangan mengejar dengan pegas supaya luwes. Hitung gerak dari waktu adegan, jangan dari angka yang membeku di gambar pertama. |
 | 9. Cara bikin animasi | Langkah 6: kejadian dan muka | Pasang gestur, kata kerja, dan perubahan muka tepat di detik katanya. Mulut mengikuti data kata, hanya saat tokohnya bicara. |
 | 9. Cara bikin animasi | Langkah 7: kunci sentuhan | Sebut saja apa yang disentuh (duduk, naik, telepon, pegang), letaknya dihitung otomatis. Jangan mengira-ngira angkanya. Baris pertama episode: `pakaiKunci(); rokAman(); muatFont();`. |
@@ -175,7 +157,7 @@ Tiap revisi Bagus ditulis di bagian "Revisi" paling bawah, lalu aturan lama yang
 | 13. Subtitle dan tulisan | Bahasa dan ukuran | Atas: Indonesia, huruf besar, putih, 86 piksel. Bawah: Inggris, oranye #ff9a4a, 54 piksel. Tepi coklat tua, font Lilita One. |
 | 13. Subtitle dan tulisan | Letak | 400 piksel dari bawah. Tidak menutupi muka, papan, atau watermark, tidak menumpuk, dan jauh dari pojok kanan bawah. |
 | 13. Subtitle dan tulisan | Watermark | Logo biru bagus-animation di kiri atas sepanjang video: lebar 300, 150 piksel dari atas, 36 dari kiri. |
-| 14. SFX dan backsound | Cari di aset dulu | Daftarnya `aset_sfx/katalog.md`: backsound, badan, benda, hewan, ketawa, nada, suasana, tokek, transisi. Yang belum ada baru dibuat, lalu disimpan ke situ. |
+| 14. SFX dan backsound | Cari di aset dulu | Daftarnya `aset_sfx/katalog.md`: backsound, badan, benda, hewan, ketawa, nada, suasana, transisi. Yang belum ada baru dibuat, lalu disimpan ke situ. |
 | 14. SFX dan backsound | Ramai, jangan sepi | Tiap gerakan penting dan tiap transisi berbunyi. Suara tempat selalu ada dan berganti saat tempatnya berganti. |
 | 14. SFX dan backsound | Tepat waktu | Bunyi mulai dan berhenti bersama kejadiannya, satu hentakan per kejadian, tidak bocor ke adegan berikutnya. |
 | 14. SFX dan backsound | Narasi tetap jelas | SFX yang terlalu pelan dinaikkan sampai jelas, yang ramai jangan menutupi narasi. |
@@ -202,20 +184,20 @@ Tiap revisi Bagus ditulis di bagian "Revisi" paling bawah, lalu aturan lama yang
 | 17. Periksa sebelum kirim | Cacat sepele diabaikan | Kalau harus diperbesar atau diputar pelan baru kelihatan, catat saja. Aurat dan rok tidak pernah dianggap sepele. |
 | 17. Periksa sebelum kirim | Sebelum render penuh | Telusuri semua kata kerja dan kata perasaan di seluruh narasi. Lihat gambar berurutan di detiknya dan benahi yang belum terlihat. |
 | 17. Periksa sebelum kirim | Urutan cek draf | 1 suara, 2 `periksa_total.sh`, 3 `sudut.py` (6 sudut), 4 `pembuka.sh`, 5 pemeriksa gerak, 6 daftar periksa, 7 contoh 15 detik. |
-| 17. Periksa sebelum kirim | Daftar periksa: naskah | R1 sampai R11 dan 12 pertanyaan cek terpenuhi, dicek di naskah dan di video. |
+| 17. Periksa sebelum kirim | Daftar periksa: naskah | R1 sampai R5 dan 12 pertanyaan cek terpenuhi, dicek di naskah dan di video. |
 | 17. Periksa sebelum kirim | Daftar periksa: tembus dan tokoh | Tidak ada yang tembus atau melayang, sendi tidak menyentak, tidak ada yang mematung, keluarga tidak tertukar, kain tidak bernoda, aurat dan rok aman. |
 | 17. Periksa sebelum kirim | Daftar periksa: gambar | Pas dengan katanya, pembuka kuat, dunia hidup, muka tidak terhalang, emot tidak terpotong, tidak ada layar gelap atau beku, tidak ada bagian sepi, takaran gerak dan warna sesuai. |
-| 17. Periksa sebelum kirim | Daftar periksa: tulisan | Subtitle, ejaan, arti Inggris, watermark, dan sampul benar. Si Tokek jelas di sampul. |
-| 17. Periksa sebelum kirim | Daftar periksa: suara | Rekaman pilihan utuh, SFX tepat dan jelas, "tok kek" asli, suara tempat berganti, volume sesuai patokan. |
+| 17. Periksa sebelum kirim | Daftar periksa: tulisan | Subtitle, ejaan, arti Inggris, watermark, dan sampul benar. |
+| 17. Periksa sebelum kirim | Daftar periksa: suara | Rekaman pilihan utuh, SFX tepat dan jelas, suara tempat berganti, volume sesuai patokan. |
 | 17. Periksa sebelum kirim | Lihat-dengar di video jadi | Wajib pada berkas yang persis akan dikirim, dengan gambar rapat minimal 8 per detik. |
 | 17. Periksa sebelum kirim | Penjaga terakhir | `boleh_kirim.py` harus menjawab BOLEH DIKIRIM. `taruh_jadi.sh` satu-satunya jalan menaruh video ke folder jadi. |
 | 17. Periksa sebelum kirim | Jujur soal batas alat | "Bersih" artinya bersih menurut alat. Enak atau tidaknya tetap penilaian Bagus. |
 | 18. Sampul dan unggah | Sampul | 1080x1920, mengganti 2 gambar pertama tanpa menggeser suara. Disusun dari cerita episode itu sendiri, bukan meniru sampul lain. |
-| 18. Sampul dan unggah | Isi sampul | Teks 2 baris sangat tebal di tengah, sedikit miring, tepi coklat tua: baris 1 putih, baris 2 oranye besar. Muka tokoh utama besar di bawah. Si Tokek jelas, masih terbaca di lebar 270 piksel. |
+| 18. Sampul dan unggah | Isi sampul | Teks 2 baris sangat tebal di tengah, sedikit miring, tepi coklat tua: baris 1 putih, baris 2 oranye besar. Muka tokoh utama besar di bawah. Masih terbaca di lebar 270 piksel. |
 | 18. Sampul dan unggah | Teks unggah | Selalu untuk lima platform: YouTube, TikTok, Instagram, Facebook, Snack Video. Isinya judul, deskripsi, tag, dan kredit musik. |
 | 18. Sampul dan unggah | Baris wajib di deskripsi | "bagus-animation - animasi 3D Indonesia" dan "#bagusanimation". |
 | 18. Sampul dan unggah | Thumbnail | Claude hanya menulis prompt Gemini memakai tokoh sendiri, tidak membuat gambarnya. |
-| 18. Sampul dan unggah | Versi yang diunggah | Hanya versi yang disetujui Bagus. Sesudah tayang, catat lelucon si Tokek dan lokasinya supaya tidak terulang. |
+| 18. Sampul dan unggah | Versi yang diunggah | Hanya versi yang disetujui Bagus. Sesudah tayang, catat lelucon dan lokasinya supaya tidak terulang. |
 | 19. Aturan izin | Harus izin Bagus dulu | Generate apa pun di ElevenLabs, hal lain yang memakai biaya atau kredit, tokoh baru, dan perubahan tokoh yang sudah disetujui. |
 | 19. Aturan izin | Harus dijawab Bagus dulu | Pilihan ide, naskah, pilihan rekaman, lembar gambar kunci, dan contoh 15 detik. |
 | 19. Aturan izin | Tidak perlu izin | Memperbaiki cacat di hasil video, seperti subtitle menumpuk, begitu ketemu. |
@@ -225,5 +207,6 @@ Tiap revisi Bagus ditulis di bagian "Revisi" paling bawah, lalu aturan lama yang
 
 Tulis revisi Bagus di sini dengan tanggal, lalu hapus atau ubah baris lama yang digantikan di tabel atas.
 
-- 31 Des 2026, revisi terbaru (menggantikan dua catatan sebelumnya hari ini): **tokohnya adalah 5 gambar referensi di `docs/referensi_karakter/`, dibuat "semirip mungkin 100% tanpa ubah". Jangan membuat tokoh baru.** Rok pendek, kaki, tato, rantai, sobekan celana, aksesori kepala (halo, salib, panah), kacamata, warna, proporsi, dan tulisan di baju ikut gambar. Satu-satunya yang diganti: logo merek dagang asli dan tokoh kartun berlisensi, diganti bentuk umum paling mirip. Tetap berlaku: tangan capit huruf C, rok tidak pernah tersingkap (`rokAman()`, rok kaku dan bertutup atas), celana dalam tidak pernah terlihat, pose terlarang untuk cewek, tanpa maskot Tokek selama ditunda. Kode: `TOKOH_REFERENSI` / `<TokohRef nomor={1..5}>` di `remotion3d/src/tokoh/Pemain.tsx`. Ref 3, 4, 5 sudah dibuat persis; ref 1 dan 2 masih versi sebelumnya dan perlu disamakan juga. Bagus: "aku" = tokoh cewek (ref 3), Bagus = ref 2 (cowok rambut putih, dijawab Bagus 31 Des); preset lama `BAJU_AKU` dan `BAJU_BAGUS_CONTOH` belum diganti di kode.
+- 31 Des 2026, revisi terbaru (menggantikan dua catatan sebelumnya hari ini): **tokohnya adalah 5 gambar referensi di `docs/referensi_karakter/`, dibuat "semirip mungkin 100% tanpa ubah". Jangan membuat tokoh baru.** Rok pendek, kaki, tato, rantai, sobekan celana, aksesori kepala (halo, salib, panah), kacamata, warna, proporsi, dan tulisan di baju ikut gambar. Satu-satunya yang diganti: logo merek dagang asli dan tokoh kartun berlisensi, diganti bentuk umum paling mirip. Tetap berlaku: tangan capit huruf C, rok tidak pernah tersingkap (`rokAman()`, rok kaku dan bertutup atas), celana dalam tidak pernah terlihat, pose terlarang untuk cewek, tanpa maskot hewan selama belum dipilih. Kode: `TOKOH_REFERENSI` / `<TokohRef nomor={1..5}>` di `remotion3d/src/tokoh/Pemain.tsx`. Ref 3, 4, 5 sudah dibuat persis; ref 1 dan 2 masih versi sebelumnya dan perlu disamakan juga. Bagus: "aku" = tokoh cewek (ref 3), Bagus = ref 2 (cowok rambut putih, dijawab Bagus 31 Des); preset lama `BAJU_AKU` dan `BAJU_BAGUS_CONTOH` belum diganti di kode.
 - 31 Des 2026 (Bagus, 23.07-23.13 WIB): **nama channel sekarang `bagus-animation`** (ditulis persis begitu; tagar `#bagusanimation` karena tagar tidak bisa memakai tanda hubung), nama orang dan tokohnya **Bagus**. Nama lama diganti di semua tempat: isi file, nama folder, skill, watermark, dan teks unggah.
+- 31 Des 2026 (Bagus, 23.08 WIB): **bunyi khas maskot dihapus**, dan maskot hewan yang lama ikut dihapus karena sudah tidak dipakai. Aturan naskah R6 sampai R11, dua aturan bunyinya, dan ekspresinya dihapus tanpa pengganti. Hewan penggantinya belum dipilih Bagus.

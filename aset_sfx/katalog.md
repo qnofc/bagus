@@ -24,8 +24,5 @@ Dibuat ulang oleh `python3 alat/earshot.py katalog`.
 ## suasana (0)
 - (belum ada)
 
-## tokek (0)
-- (belum ada)
-
 ## transisi (0)
 - (belum ada)

@@ -2,7 +2,7 @@
 import React from 'react';
 import {Badan, BadanProps, Baju} from './Badan';
 
-/** "Aku": cewek dewasa, rambut hitam panjang, jepit bintang oranye, kaos hitam logo tokek,
+/** "Aku": cewek dewasa, rambut hitam panjang, jepit bintang oranye, kaos hitam,
  *  lengan garis-garis, celana jin, sepatu biru putih (aturan 6). */
 export const BAJU_AKU: Baju = {
   kulit: '#f2c9a0',
@@ -12,7 +12,7 @@ export const BAJU_AKU: Baju = {
   celana: '#3d5f95',
   sepatu: '#2f6fd6',
   sepatuSol: '#ffffff',
-  aksen: '#7cc243', // logo tokek (sementara: lingkaran hijau)
+  aksen: '#7cc243', // lingkaran hijau di dada
   jepit: '#ff8a1f', // jepit bintang oranye
 };
 

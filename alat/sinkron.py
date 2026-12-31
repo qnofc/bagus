@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""sinkron.py: cek apakah subtitle, gambar, SFX, dan ekspresi si Tokek pas dengan suara.
+"""sinkron.py: cek apakah subtitle, gambar, dan SFX pas dengan suara.
 
 Pakai:
   python3 alat/sinkron.py --kata episode/<nama>/kata.json --suara VIDEO_ATAU_WAV \
       [--kejadian episode/<nama>/kejadian.json] [--keluar episode/<nama>/periksa]
 
-Yang dicek (patokan docs/aturan.md bagian 9, 13, 7):
+Yang dicek (patokan docs/aturan.md bagian 9 dan 13):
  1. Subtitle: satu kata tiap kali, tampil minimal 0,14 dtk, tidak menumpuk.
  2. Subtitle vs suara: tiap kata harus punya bunyi yang mulai dekat waktu mulainya
     (toleransi 0,12 dtk). Kalau semua kata bergeser sama, alat menyarankan geseran.
- 3. Kejadian (kejadian.json), tiap baris: {"jenis": "gambar|teks|tokoh|sfx|gestur|tokek",
+ 3. Kejadian (kejadian.json), tiap baris: {"jenis": "gambar|teks|tokoh|sfx|gestur",
     "detik": 3.20, "kata_ke": 12 (atau "kata": "nyampe"), "gambar_baru": false, "catatan": "..."}
     - gambar/teks/tokoh/gestur/sfx: paling cepat 0,1 dtk sebelum kata (0,4 kalau gambar_baru),
       paling lambat sampai kata habis.
-    - tokek: ekspresi mulai tepat sesudah kata yang menyindir selesai (0 sampai +0,3 dtk).
 Hasil: laporan sinkron.md/json dengan putusan PAS atau BELUM PAS.
 """
 from __future__ import annotations
@@ -32,7 +31,6 @@ MIN_TAMPIL = 0.14
 TOL_SUARA = 0.12
 SEBELUM = 0.1
 SEBELUM_BARU = 0.4
-TOKEK_TELAT = 0.3
 
 
 def cari_kata(kata: list[dict], k: dict) -> int | None:
@@ -112,12 +110,6 @@ def main() -> None:
             temuan.append(f"{nama}: kata acuannya tidak ditemukan")
             continue
         w = kata[i]
-        if k.get("jenis") == "tokek":
-            if k["detik"] < w["selesai"] - 0.02:
-                temuan.append(f"BESAR: {nama} mulai sebelum kata '{w['kata']}' selesai ({w['selesai']:.2f})")
-            elif k["detik"] > w["selesai"] + TOKEK_TELAT:
-                temuan.append(f"{nama} telat {k['detik'] - w['selesai']:.2f} dtk sesudah '{w['kata']}'")
-            continue
         awal = w["mulai"] - (SEBELUM_BARU if k.get("gambar_baru") else SEBELUM)
         if k["detik"] < awal - 1e-6:
             temuan.append(f"BESAR: {nama} muncul {w['mulai'] - k['detik']:.2f} dtk sebelum kata '{w['kata']}' ({w['mulai']:.2f})")

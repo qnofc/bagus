@@ -29,7 +29,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _umum import REPO, cek_ffmpeg  # noqa: E402
 
-FOLDER = ["backsound", "badan", "benda", "hewan", "ketawa", "nada", "suasana", "tokek", "transisi"]
+FOLDER = ["backsound", "badan", "benda", "hewan", "ketawa", "nada", "suasana", "transisi"]
 
 
 def baca(berkas: Path, hz=48000) -> np.ndarray:

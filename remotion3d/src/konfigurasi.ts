@@ -32,26 +32,6 @@ export const GERAK = {
   tanganCmPerDetik: 7,
 } as const;
 
-// ---- 7. Si Tokek (bagian 7) ----
-export const TOKEK = {
-  kepalaMinPx: 310,
-  tahanMinDetik: 1.15,
-  reaksiUtama: {kepalaPx: 390, tahanDetik: 1.8},
-} as const;
-
-export const EKSPRESI_TOKEK = {
-  kabarBaik: ['Senang', 'Semangat', 'Bintang', 'Hype', 'Menang', 'Melayang'],
-  orangLainSial: ['Tertawa', 'Kedip', 'Licik', 'Merencana'],
-  dipuji: ['PD', 'Bangga', 'Malu', 'Terharu'],
-  dihina: ['Tsundere', 'Marah', 'Menangis'],
-  dituduh: ['Gugup', 'Cemas'],
-  kabarMendadak: ['Kaget', 'Syok', 'Bingung', 'Pusing'],
-  disuruhBosan: ['Ngantuk', 'Menguap', 'Loyo', 'Pasrah', 'Putus Asa'],
-  dimanjaSelesai: ['Manja', 'Lega'],
-} as const;
-export type EkspresiTokek =
-  (typeof EKSPRESI_TOKEK)[keyof typeof EKSPRESI_TOKEK][number];
-
 // ---- 10. Cahaya (bagian 10) ----
 export type JamCerita = 'pagi' | 'siang' | 'sore' | 'malam';
 export const CAHAYA: Record<
@@ -135,7 +115,6 @@ export const AUDIO = {
   akhirLufs: [-11, -10] as [number, number],
   puncakDbtp: -1,
   aacKbps: 320,
-  tokek: {jedaSisipMaks: 0.15, terdengarMaks: 0.35},
 } as const;
 
 // ---- 15. Render ----

@@ -3,7 +3,7 @@
 // Tokoh = 5 gambar referensi Bagus (TokohRef nomor 1-5), revisi 31 Des 2026: jangan buat tokoh baru.
 // 1 tokoh ref 1-3 di taman  2 tokoh ref 4-5 di taman  3 jalan kota lebar  4 warga ramai bereaksi
 // 5 muka dekat ref 3  6 muka dekat ref 4  7 kampung  11-15 satu tokoh utuh (untuk dibandingkan dengan gambar referensinya)
-// Maskot Tokek sengaja tidak ditampilkan: masih ditunda Bagus (31 Des 2026).
+// Tanpa hewan pendamping: Bagus belum memilih (31 Des 2026).
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {CanvasTexture, RepeatWrapping, SRGBColorSpace} from 'three';

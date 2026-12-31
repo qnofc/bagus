@@ -15,7 +15,7 @@ Angka dan rumus lengkap ada di `docs/aturan.md`. Ringkasan langkah:
 6. Kirim 3 ide (aturan kota, masalah tengah, penutup) + 1 saran + 1 alasan. **BERHENTI.**
 
 ## Tahap 1: naskah (aturan 4)
-- Tulis momen paling lucu di kepala naskah, lalu tempat & tokoh, R1-R11, tabel naskah (narasi, arti Inggris, gambar; tandai drone, one shot, ekspresi Tokek, "tok kek"), rencana suara & transisi.
+- Tulis momen paling lucu di kepala naskah, lalu tempat & tokoh, R1-R5, tabel naskah (narasi, arti Inggris, gambar; tandai drone dan one shot), rencana suara & transisi.
 - Pembuka "Di kota ini, ..." ~9 kata, selesai <= 4 dtk. 260-285 kata. Kalimat 5-12 kata. Tanpa ajakan.
 - Jawab 12 cek dengan bukti nomor baris. Kirim teks bersih siap tempel. **BERHENTI.**
 
@@ -24,7 +24,6 @@ Angka dan rumus lengkap ada di `docs/aturan.md`. Ringkasan langkah:
 - Bagus: Fikry (voice 9FTRiYGus1Go14CGxTDt, eleven_v4, dengan petunjuk nada).
 - Minta izin (kalimat, alasan, biaya kredit) -> rekam 2 versi -> **BERHENTI** sampai dipilih.
 - Rekaman dipasang apa adanya. Lalu skill `whisper` -> `kata.json` + `kata.ts`.
-- "Tok kek" hanya `episode/ditolak_dapat_uang/suara/tokek_asli_sekali.wav` (aset Bagus).
 
 ## Tahap 3: gambar kunci (aturan 9 langkah 1-2)
 - Daftar kejadian per kalimat (detik, 1 kejadian, 1 perubahan muka, siapa utuh di layar).
@@ -32,7 +31,7 @@ Angka dan rumus lengkap ada di `docs/aturan.md`. Ringkasan langkah:
 - 8-10 gambar kunci (`npx remotion still`) disusun di samping lembar "Ditolak". **BERHENTI.**
 
 ## Tahap 4-5: animasi dan suara efek
-- Komponen: `<Pemain>`, `<Warga>`, `<Sekitar>`, `<Lalang>`, `<SiTokek>`; latar di `src/latar/`; `KameraNyata` untuk grading.
+- Komponen: `<Pemain>`, `<Warga>`, `<Sekitar>`, `<Lalang>`; latar di `src/latar/`; `KameraNyata` untuk grading.
 - Semua angka dari `src/konfigurasi.ts`. Skill `anti-cacat` selama membangun.
 - SFX: cari di `aset_sfx/katalog.md` dulu; yang belum ada lewat skill `earshot` (izin kredit).
 - Campur sesuai patokan volume (SFX -10,4/-4,4; backsound -18/-13,2; suara tempat -19,6/-14,5; akhir -10..-11 LUFS, -1 dBTP).
@@ -50,4 +49,4 @@ Angka dan rumus lengkap ada di `docs/aturan.md`. Ringkasan langkah:
 - Teks 5 platform (YouTube, TikTok, Instagram, Facebook, Snack Video): judul, deskripsi, tag, kredit musik.
 - Wajib di deskripsi: "bagus-animation - animasi 3D Indonesia" dan "#bagusanimation".
 - Thumbnail: tulis prompt Gemini dengan tokoh sendiri. Bagus yang mengunggah.
-- Catat lelucon Tokek dan lokasi terpakai di `episode/terpakai.md`.
+- Catat lelucon dan lokasi terpakai di `episode/terpakai.md`.

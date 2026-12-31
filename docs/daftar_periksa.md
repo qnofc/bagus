@@ -4,7 +4,7 @@ Centang `[x]` hanya kalau sudah dicek di naskah DAN di video. `boleh_kirim.py` m
 masih ada kotak kosong. Aurat dan rok tidak pernah sepele.
 
 ## Naskah
-- [ ] R1-R11 terpenuhi
+- [ ] R1-R5 terpenuhi
 - [ ] 12 pertanyaan cek terjawab dengan bukti baris
 
 ## Tembus dan tokoh
@@ -23,9 +23,9 @@ masih ada kotak kosong. Aurat dan rok tidak pernah sepele.
 
 ## Tulisan
 - [ ] Subtitle, ejaan, arti Inggris benar
-- [ ] Watermark dan sampul benar, si Tokek jelas di sampul
+- [ ] Watermark dan sampul benar
 
 ## Suara
-- [ ] Rekaman pilihan utuh, "tok kek" asli
+- [ ] Rekaman pilihan utuh
 - [ ] SFX tepat dan jelas, suara tempat berganti
 - [ ] Volume sesuai patokan (-10..-11 LUFS, puncak -1 dBTP)
