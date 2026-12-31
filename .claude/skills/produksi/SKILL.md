@@ -1,6 +1,6 @@
 ---
 name: produksi
-description: Alur lengkap satu episode TOKEKK VERSE dari ide, naskah, suara, gambar kunci, animasi, SFX, draf, contoh 15 detik, render penuh, sampai teks unggah. Dipakai tiap sesi produksi.
+description: Alur lengkap satu episode bagus-animation dari ide, naskah, suara, gambar kunci, animasi, SFX, draf, contoh 15 detik, render penuh, sampai teks unggah. Dipakai tiap sesi produksi.
 ---
 # Produksi episode
 
@@ -10,7 +10,7 @@ Angka dan rumus lengkap ada di `docs/aturan.md`. Ringkasan langkah:
 1. Kumpulkan ~10 kejadian sehari-hari gen Z/gen alpha (rumah, sekolah, chat, jajan, keluarga, komentar, topik ramai, channel acuan).
 2. Ubah jadi aturan kota: "Di kota ini, tiap [kebiasaan], [akibat aneh yang kelihatan]".
 3. Tentukan momen paling lucu + kalimat penutup SEKARANG. Tak ada punchline yang lucu = buang ide.
-4. Balikan di tengah: aturan yang sama mengenai "aku" atau Bagas. Tak ada balikan = belum cerita.
+4. Balikan di tengah: aturan yang sama mengenai "aku" atau Bagus. Tak ada balikan = belum cerita.
 5. Saring (tidak melulu percintaan, tempat baru, aman TikTok) dan cek mirip (YouTube, TikTok, channel acuan, "Ditolak", episode lama). Belum bisa dicek = bilang belum dicek.
 6. Kirim 3 ide (aturan kota, masalah tengah, penutup) + 1 saran + 1 alasan. **BERHENTI.**
 
@@ -21,10 +21,10 @@ Angka dan rumus lengkap ada di `docs/aturan.md`. Ringkasan langkah:
 
 ## Tahap 2: suara (aturan 5)
 - Narator & "aku": Kak Ceria (voice d15jrIAARvF899pDoC6T, eleven_v4, tanpa petunjuk nada).
-- Bagas: Fikry (voice 9FTRiYGus1Go14CGxTDt, eleven_v4, dengan petunjuk nada).
+- Bagus: Fikry (voice 9FTRiYGus1Go14CGxTDt, eleven_v4, dengan petunjuk nada).
 - Minta izin (kalimat, alasan, biaya kredit) -> rekam 2 versi -> **BERHENTI** sampai dipilih.
 - Rekaman dipasang apa adanya. Lalu skill `whisper` -> `kata.json` + `kata.ts`.
-- "Tok kek" hanya `episode/ditolak_dapat_uang/suara/tokek_asli_sekali.wav` (aset Bagas).
+- "Tok kek" hanya `episode/ditolak_dapat_uang/suara/tokek_asli_sekali.wav` (aset Bagus).
 
 ## Tahap 3: gambar kunci (aturan 9 langkah 1-2)
 - Daftar kejadian per kalimat (detik, 1 kejadian, 1 perubahan muka, siapa utuh di layar).
@@ -48,6 +48,6 @@ Angka dan rumus lengkap ada di `docs/aturan.md`. Ringkasan langkah:
 
 ## Tahap 8: unggah (aturan 18)
 - Teks 5 platform (YouTube, TikTok, Instagram, Facebook, Snack Video): judul, deskripsi, tag, kredit musik.
-- Wajib di deskripsi: "Tokekk verse (tokek verse) - animasi 3D Indonesia" dan "#tokekverse #tokekkverse".
-- Thumbnail: tulis prompt Gemini dengan tokoh sendiri. Bagas yang mengunggah.
+- Wajib di deskripsi: "bagus-animation - animasi 3D Indonesia" dan "#bagusanimation".
+- Thumbnail: tulis prompt Gemini dengan tokoh sendiri. Bagus yang mengunggah.
 - Catat lelucon Tokek dan lokasi terpakai di `episode/terpakai.md`.

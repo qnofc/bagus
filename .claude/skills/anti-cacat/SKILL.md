@@ -1,6 +1,6 @@
 ---
 name: anti-cacat
-description: Mencegah dan mengukur cacat gerak sebelum render (tembus, melayang, sentakan, mematung, rok/aurat). Dipakai saat membuat atau mengubah adegan TOKEKK VERSE.
+description: Mencegah dan mengukur cacat gerak sebelum render (tembus, melayang, sentakan, mematung, rok/aurat). Dipakai saat membuat atau mengubah adegan bagus-animation.
 ---
 # Anti-cacat
 

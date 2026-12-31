@@ -52,7 +52,7 @@ export const Contoh: React.FC = () => {
           <SiTokek skala={1.1} />
         </Pemain>
         <Pemain
-          siapa="bagas"
+          siapa="bagus"
           posisi={[-1.1, 0, 0.3]}
           arah={0.5}
           muka="senang"

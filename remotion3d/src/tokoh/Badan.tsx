@@ -20,7 +20,7 @@ export type Baju = {
   rok?: string; // ada = tokoh memakai rok panjang
   aksen?: string; // logo di dada
   jepit?: string; // jepit rambut bintang (warna)
-  pita?: string; // pita besar di atas kepala (referensi Bagas 31 Des)
+  pita?: string; // pita besar di atas kepala (referensi Bagus 31 Des)
   dasi?: string; // dasi panjang di dada
   kerah?: string; // kerah kemeja
   /** Kemeja terbuka: HANYA tokoh laki-laki dan wajib ada baju dalam (aturan 6). Isi = warna baju dalam. */
@@ -35,7 +35,7 @@ export type Baju = {
   sepatuBot?: boolean; // sepatu bot tebal
   mata?: string; // warna mata
   mataKantuk?: boolean; // kelopak setengah turun
-  // ---- detail persis gambar referensi (revisi Bagas 31 Des 2026: "semirip mungkin 100% tanpa ubah") ----
+  // ---- detail persis gambar referensi (revisi Bagus 31 Des 2026: "semirip mungkin 100% tanpa ubah") ----
   rokPendek?: boolean; // rok lipit pendek seperti gambar; rok tetap kaku, tidak pernah tersingkap
   kakiKulit?: boolean; // kaki tanpa celana, warna kulit, lutut semu merah
   lenganPendek?: boolean; // lengan baju pendek, lengan bawah warna kulit
@@ -60,7 +60,7 @@ export type BadanProps = {
   baju: Baju;
   cewek?: boolean;
   rambutPanjang?: boolean;
-  /** Gaya dari referensi Bagas (docs/referensi_karakter): helai berlapis mengembang. */
+  /** Gaya dari referensi Bagus (docs/referensi_karakter): helai berlapis mengembang. */
   gayaRambut?: 'acak' | 'panjang' | 'pendek';
   kacamata?: boolean | 'bulat' | 'kotak'; // true = bulat bingkai tipis
   pipiMerah?: boolean; // semu merah di pipi

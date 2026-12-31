@@ -1,4 +1,4 @@
-// <Pemain>: tokoh utama ("aku", Bagas, keluarga). Baju resmi tiap tokoh ada di sini.
+// <Pemain>: tokoh utama ("aku", Bagus, keluarga). Baju resmi tiap tokoh ada di sini.
 import React from 'react';
 import {Badan, BadanProps, Baju} from './Badan';
 
@@ -16,9 +16,9 @@ export const BAJU_AKU: Baju = {
   jepit: '#ff8a1f', // jepit bintang oranye
 };
 
-/** Bagas: baju ganti tiap episode, jangan melulu jas. Contoh ini mengikuti gaya
+/** Bagus: baju ganti tiap episode, jangan melulu jas. Contoh ini mengikuti gaya
  *  referensi (docs/referensi_karakter): jaket hitam, celana kotak abu, sepatu putih. */
-export const BAJU_BAGAS_CONTOH: Baju = {
+export const BAJU_BAGUS_CONTOH: Baju = {
   kulit: '#f1d6b8',
   rambut: '#121014',
   kaos: '#1a1a1d',
@@ -28,29 +28,29 @@ export const BAJU_BAGAS_CONTOH: Baju = {
   sepatuSol: '#d0d0d0',
 };
 
-export const Pemain: React.FC<Omit<BadanProps, 'baju'> & {baju?: Baju; siapa: 'aku' | 'bagas' | 'lain'}> = ({
+export const Pemain: React.FC<Omit<BadanProps, 'baju'> & {baju?: Baju; siapa: 'aku' | 'bagus' | 'lain'}> = ({
   siapa,
   baju,
   ...rest
 }) => {
-  const b = baju ?? (siapa === 'aku' ? BAJU_AKU : BAJU_BAGAS_CONTOH);
+  const b = baju ?? (siapa === 'aku' ? BAJU_AKU : BAJU_BAGUS_CONTOH);
   return (
     <Badan
       baju={b}
       cewek={siapa === 'aku' || rest.cewek}
       rambutPanjang={siapa === 'aku' || rest.rambutPanjang}
-      kacamata={siapa === 'bagas' ? true : rest.kacamata}
+      kacamata={siapa === 'bagus' ? true : rest.kacamata}
       {...rest}
     />
   );
 };
 
-// ---------- Tokoh dari 5 gambar referensi Bagas (docs/referensi_karakter/ref_karakter_N.jpg) ----------
-// Revisi Bagas 31 Des 2026 (terbaru): tokohnya ADALAH gambar referensi, dibuat "semirip mungkin 100% tanpa ubah".
+// ---------- Tokoh dari 5 gambar referensi Bagus (docs/referensi_karakter/ref_karakter_N.jpg) ----------
+// Revisi Bagus 31 Des 2026 (terbaru): tokohnya ADALAH gambar referensi, dibuat "semirip mungkin 100% tanpa ubah".
 // Rok pendek, kaki, tato, rantai, sobekan, aksesori kepala, kacamata, warna, proporsi ikut gambar.
 // Hanya logo merek dagang asli dan tokoh kartun berlisensi yang diganti bentuk umum paling mirip.
 // Ref 3, 4, 5 sudah dibuat persis; ref 1 dan 2 masih versi pagi (logo/motif berlisensi/emblem/salib diganti).
-// "aku" = ref 3 (cewek), kata Bagas. Bagas = salah satu tokoh cowok (masih ditanyakan yang mana).
+// "aku" = ref 3 (cewek), kata Bagus. Bagus = salah satu tokoh cowok (masih ditanyakan yang mana).
 type Preset = {baju: Baju; props: Partial<Omit<BadanProps, 'baju'>>; catatan: string};
 
 export const TOKOH_REFERENSI: Record<1 | 2 | 3 | 4 | 5, Preset> = {

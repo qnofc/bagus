@@ -1,4 +1,4 @@
-# Katalog SFX TOKEKK VERSE
+# Katalog SFX bagus-animation
 
 Cari di sini dulu sebelum membuat bunyi baru (aturan 14).
 Dibuat ulang oleh `python3 alat/earshot.py katalog`.

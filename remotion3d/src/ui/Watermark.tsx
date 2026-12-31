@@ -1,5 +1,5 @@
-// Watermark logo biru TOKEKK VERSE kiri atas sepanjang video (aturan 13).
-// Logo asli: taruh PNG di remotion3d/public/watermark_tokekk_verse.png lalu pakai <Watermark berkas />.
+// Watermark logo biru bagus-animation kiri atas sepanjang video (aturan 13).
+// Logo asli: taruh PNG di remotion3d/public/watermark_bagus-animation.png lalu pakai <Watermark berkas />.
 // Tanpa berkas, tampil tulisan pengganti di posisi dan lebar yang sama.
 import React from 'react';
 import {Img, staticFile} from 'remotion';
@@ -13,14 +13,15 @@ export const Watermark: React.FC<{berkas?: boolean}> = ({berkas = false}) => {
       style={{
         ...gaya,
         fontFamily: "'Lilita One', sans-serif",
-        fontSize: 44,
+        fontSize: 36,
+        whiteSpace: 'nowrap',
         color: '#2f8cff',
         WebkitTextStroke: '6px #0b2a5c',
         paintOrder: 'stroke fill',
         letterSpacing: 1,
       }}
     >
-      TOKEKK VERSE
+      bagus-animation
     </div>
   );
 };

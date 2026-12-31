@@ -1,8 +1,8 @@
 {
-  "name": "tokekk-verse-remotion3d",
+  "name": "bagus-animation-remotion3d",
   "private": true,
   "version": "0.1.0",
-  "description": "Mesin animasi 3D TOKEKK VERSE (Remotion + three.js)",
+  "description": "Mesin animasi 3D bagus-animation (Remotion + three.js)",
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "cek": "tsc --noEmit",

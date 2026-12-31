@@ -2,7 +2,7 @@
 // Gerak tokek asli (aturan 7): badan meliuk, ekor terangkat berayun, kepala menoleh,
 // menjilat mata, ujung lidah lancip, mata berkedip. Tidak pernah bicara.
 //
-// TODO (perlu aset Bagas): bentuk asli si Tokek dan 30 ekspresi kiriman Bagas
+// TODO (perlu aset Bagus): bentuk asli si Tokek dan 30 ekspresi kiriman Bagus
 // beserta SFX-nya di aset_sfx/tokek/. Sampai aset itu dimasukkan, ini bentuk pengganti
 // dan `ekspresi` hanya mengubah mata/mulut sederhana.
 import React from 'react';

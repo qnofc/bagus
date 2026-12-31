@@ -16,7 +16,7 @@ if [ -z "$CHROME" ]; then
     VER=$(echo "$OUT" | grep -o 'chromium-headless-shell-linux-x64-[0-9.]*' | head -1 | sed 's/.*x64-//; s/\.$//')
     if [ -n "$VER" ]; then
       echo "Unduhan bawaan Remotion gagal; coba Chrome for Testing resmi versi $VER"
-      TUJUAN="$HOME/.cache/tokekk/chrome-headless-shell-$VER"
+      TUJUAN="$HOME/.cache/bagus-animation/chrome-headless-shell-$VER"
       if [ ! -x "$TUJUAN/chrome-headless-shell-linux64/chrome-headless-shell" ]; then
         mkdir -p "$TUJUAN"
         curl -fSL -o "$TUJUAN/chs.zip" "https://storage.googleapis.com/chrome-for-testing-public/$VER/linux64/chrome-headless-shell-linux64.zip"

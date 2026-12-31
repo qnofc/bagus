@@ -1,4 +1,4 @@
-// Dunia 3D dasar TOKEKK VERSE: panggung, cahaya per jam cerita, dan KameraNyata.
+// Dunia 3D dasar bagus-animation: panggung, cahaya per jam cerita, dan KameraNyata.
 // KameraNyata = lapisan kamera + grading (aturan 11), urutan:
 //   bayangan celah (AO) -> [buram latar: TODO] -> [buram gerak: TODO] -> pendar (bloom)
 //   -> pajanan -> tone mapping Neutral -> warna dasar -> grading

@@ -1,4 +1,4 @@
-# TOKEKK VERSE: mesin animasi 3D (Animasi Bagas)
+# bagus-animation: mesin animasi 3D
 
 Short animasi 3D tegak 1080x1920, 30 fps, 2 menit. Remotion + three.js, suara ElevenLabs,
 waktu kata dari whisper, dirakit ffmpeg.

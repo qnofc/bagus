@@ -5,7 +5,7 @@
 # - Bingkai JPEG disimpan di $SIMPAN/<Komposisi>/bingkai (DI LUAR folder proyek, tidak masuk repo).
 # - Bagian yang bingkainya sudah lengkap dilewati, jadi kalau berhenti tinggal jalankan lagi.
 # - Satu render pada satu waktu, paling banyak 4 pekerja.
-# Hanya untuk render penuh SESUDAH draf bersih dan contoh 15 detik disetujui Bagas.
+# Hanya untuk render penuh SESUDAH draf bersih dan contoh 15 detik disetujui Bagus.
 set -euo pipefail
 . "$(dirname "$0")/_umum.sh"
 KOMP="${1:?Komposisi}"; AKHIR="${2:?nomor gambar terakhir}"; PEKERJA="${3:-4}"; BAGIAN="${4:-45}"

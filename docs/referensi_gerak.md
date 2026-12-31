@@ -1,6 +1,6 @@
 # Catatan dari 2 video referensi gerak (31 Des 2026)
 
-Bagas mengirim 2 video dan minta "jadikan referensi dan tonton biar animasinya ga kaku".
+Bagus mengirim 2 video dan minta "jadikan referensi dan tonton biar animasinya ga kaku".
 Videonya tidak disimpan di repo (salah satunya milik kreator TikTok lain). Yang disimpan hanya
 catatan cara, sesuai aturan 1: tiru caranya saja, bukan tokoh, nama, logo, lagu, atau cerita.
 
@@ -49,7 +49,7 @@ Untuk gestur tetap pakai patokan "Cuma Ibu" versi 3 (aturan 8).
 - **Dorong masuk ke detail** (push-in sampai makro) untuk menunjuk satu hal: cocok untuk reaksi dan
   benda penting (aturan 12).
 - **Garis sapu sebelum/sesudah** sekitar 0,4 dtk: cocok jadi transisi "lain" (aturan 12).
-- **Bedanya dengan aturan Bagas (aturan tetap menang):** video 2 menahan gambar sampai 3,2 dtk; kita
+- **Bedanya dengan aturan Bagus (aturan tetap menang):** video 2 menahan gambar sampai 3,2 dtk; kita
   tidak boleh ada bagian sepi > 1,63 dtk. Referensi memakai ACES; aturan kita tone mapping Neutral.
 - Pembanding video uji repo (Contoh 6 dtk): gerak median 8,1 %/dtk, tidak ada tahan. Lebih gelisah
   dari referensi; untuk adegan bercerita turunkan ke kisaran 1-3 %/dtk.

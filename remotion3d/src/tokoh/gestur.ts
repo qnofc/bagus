@@ -1,6 +1,6 @@
 // Pustaka gestur (aturan 8). Tiap gestur: ancang-ancang -> aksi -> mendarat -> memantul -> tahan ~1 dtk.
 // Baru beberapa yang dibuat; sisanya dari daftar 101 gestur ditambah per episode di sini,
-// dengan nama persis seperti daftar Bagas supaya mudah dicari.
+// dengan nama persis seperti daftar Bagus supaya mudah dicari.
 import {GERAK} from '../konfigurasi';
 
 export type NamaGestur =

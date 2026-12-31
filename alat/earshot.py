@@ -7,11 +7,11 @@ Pakai:
   python3 alat/earshot.py katalog                    -> tulis ulang aset_sfx/katalog.md dari isi folder
 
 `make` memakai ElevenLabs (sound generation) dan MEMAKAI KREDIT. Aturan 19: tiap generate
-harus izin Bagas dulu (sebut bunyinya, alasannya, perkiraan kreditnya). Tanpa --izin perintah
+harus izin Bagus dulu (sebut bunyinya, alasannya, perkiraan kreditnya). Tanpa --izin perintah
 ini menolak jalan. Kunci dibaca dari ELEVENLABS_API_KEY di .env (jangan pernah di-commit).
-Status: `make` belum pernah dicoba dari mesin cloud (butuh kunci Bagas). `cek` sudah teruji.
+Status: `make` belum pernah dicoba dari mesin cloud (butuh kunci Bagus). `cek` sudah teruji.
 
-Catatan: "earshot" di aturan Bagas adalah nama alatnya; versi asli belum ditemukan di internet,
+Catatan: "earshot" di aturan Bagus adalah nama alatnya; versi asli belum ditemukan di internet,
 jadi ini versi buatan sendiri dengan perintah yang sama.
 """
 from __future__ import annotations
@@ -71,7 +71,7 @@ def cek(berkas: Path) -> dict:
 
 def make(deskripsi: str, detik: float, folder: str, nama: str, izin: bool) -> None:
     if not izin:
-        sys.exit("Ditolak: generate SFX memakai kredit ElevenLabs. Minta izin Bagas dulu (aturan 19), lalu ulangi dengan --izin.")
+        sys.exit("Ditolak: generate SFX memakai kredit ElevenLabs. Minta izin Bagus dulu (aturan 19), lalu ulangi dengan --izin.")
     if folder not in FOLDER:
         sys.exit(f"folder harus salah satu: {', '.join(FOLDER)}")
     kunci = os.environ.get("ELEVENLABS_API_KEY")
@@ -96,7 +96,7 @@ def make(deskripsi: str, detik: float, folder: str, nama: str, izin: bool) -> No
 
 
 def katalog() -> None:
-    baris = ["# Katalog SFX TOKEKK VERSE", "", "Cari di sini dulu sebelum membuat bunyi baru (aturan 14).",
+    baris = ["# Katalog SFX bagus-animation", "", "Cari di sini dulu sebelum membuat bunyi baru (aturan 14).",
              "Dibuat ulang oleh `python3 alat/earshot.py katalog`.", ""]
     for f in FOLDER:
         p = REPO / "aset_sfx" / f

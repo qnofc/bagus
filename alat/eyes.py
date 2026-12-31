@@ -6,7 +6,7 @@ Pakai:
   python3 alat/eyes.py dna     VIDEO            -> "DNA" gaya: tempo, warna, terang, gerak, lembar potongan
   python3 alat/eyes.py compare DNA_A.json DNA_B.json  -> bandingkan dua video (mis. episode vs "Ditolak")
 
-Catatan: "eyes" di aturan Bagas adalah nama alatnya. Versi asli belum ditemukan di internet,
+Catatan: "eyes" di aturan Bagus adalah nama alatnya. Versi asli belum ditemukan di internet,
 jadi ini versi buatan sendiri dengan perintah yang sama (index, dna, compare).
 Teks di layar belum dibaca otomatis; lihat lembar potongan dengan Read.
 Ingat aturan 1: dari channel lain yang ditiru hanya caranya (gerak, kamera, tempo).

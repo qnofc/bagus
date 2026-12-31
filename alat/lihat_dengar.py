@@ -247,7 +247,7 @@ def main() -> None:
         md.append(f"- {data['lihat']['jumlah_bingkai']} bingkai pada {a.fps:g}/dtk di {len(data['lihat']['lembar'])} lembar kontak")
     md += ["", "## Temuan", ""] + ([f"- {t}" for t in data["temuan"]] or ["- Tidak ada temuan dari alat."])
     md += ["", "Bersih menurut alat: " + ("YA" if data["bersih"] else "TIDAK"),
-           "Enak atau tidaknya tetap penilaian Bagas (aturan 17)."]
+           "Enak atau tidaknya tetap penilaian Bagus (aturan 17)."]
     keluar = folder_keluar(a.berkas)
     tulis_laporan(keluar, "laporan", data, "\n".join(md) + "\n")
     print("\n".join(md))

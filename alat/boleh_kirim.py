@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""boleh_kirim.py: penjaga terakhir. Hanya video yang dijawab BOLEH DIKIRIM yang dikirim ke Bagas.
+"""boleh_kirim.py: penjaga terakhir. Hanya video yang dijawab BOLEH DIKIRIM yang dikirim ke Bagus.
 
 Pakai:
   python3 alat/boleh_kirim.py VIDEO --episode episode/<nama>
@@ -12,7 +12,7 @@ Syarat (aturan 13-17):
  5. episode/<nama>/periksa/sinkron.json putusannya PAS.
  6. episode/<nama>/daftar_periksa.md: semua kotak dicentang [x], termasuk aurat dan rok.
 Jawaban: BOLEH DIKIRIM, atau TIDAK BOLEH DIKIRIM beserta alasannya. Kode keluar 0 hanya untuk BOLEH.
-"Bersih" artinya bersih menurut alat; enak atau tidaknya tetap penilaian Bagas.
+"Bersih" artinya bersih menurut alat; enak atau tidaknya tetap penilaian Bagus.
 """
 from __future__ import annotations
 

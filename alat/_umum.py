@@ -1,4 +1,4 @@
-"""Fungsi bersama alat TOKEKK VERSE: ffmpeg, bingkai, lembar kontak, laporan."""
+"""Fungsi bersama alat bagus-animation: ffmpeg, bingkai, lembar kontak, laporan."""
 from __future__ import annotations
 
 import hashlib

@@ -9,7 +9,7 @@ dalam satuan dunia (tinggi tokoh 1,3 = sekitar 1,3 m, jadi 1 satuan ~ 1 m).
 
 STATUS: alat hitungnya jadi, tapi PEREKAM JEJAK BELUM ADA. Langkah berikut: <Badan> menulis
 posisi dada dan tangan tiap frame ke window.__jejak saat render uji, lalu kilat.mjs menyimpannya
-jadi jejak.json. Sampai itu dibuat, takaran gerak dinilai dari lembar gerak.py dan mata Bagas.
+jadi jejak.json. Sampai itu dibuat, takaran gerak dinilai dari lembar gerak.py dan mata Bagus.
 Saat diam/bicara, nilai tengah (median) yang dibandingkan; langkah kaki tidak dihitung.
 """
 from __future__ import annotations

@@ -27,4 +27,4 @@ Cara menilai:
    (`boleh_kirim.py` mencocokkan sidik berkas).
 4. Lihat hanya 4 detik pertama: `bash remotion3d/alat_render/pembuka.sh <video> <kata.json>`.
 
-"Bersih" = bersih menurut alat. Enak atau tidaknya tetap penilaian Bagas.
+"Bersih" = bersih menurut alat. Enak atau tidaknya tetap penilaian Bagus.

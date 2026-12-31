@@ -2,10 +2,10 @@
 
 Fondasi repo jalan (render uji 1080x1920 30 fps berhasil di mesin cloud), tapi ini belum:
 
-## Butuh aset atau kunci dari Bagas
+## Butuh aset atau kunci dari Bagus
 - Bentuk asli si Tokek dan **30 ekspresi** + SFX-nya (`aset_sfx/tokek/`). `<SiTokek>` sekarang bentuk pengganti.
 - Rekaman asli "tok kek": `episode/ditolak_dapat_uang/suara/tokek_asli_sekali.wav`.
-- Logo watermark biru TOKEKK VERSE -> `remotion3d/public/watermark_tokekk_verse.png` (sekarang tulisan pengganti).
+- Logo watermark biru bagus-animation -> `remotion3d/public/watermark_bagus-animation.png` (sekarang tulisan pengganti).
 - Episode patokan "Ditolak dapat uang" dan "Cuma Ibu" (video/kode) untuk dibandingkan.
 - Kunci ElevenLabs di `.env` (tidak pernah di-commit). `earshot.py make` belum pernah dicoba.
 - Musik di `aset/musik/`.
@@ -19,5 +19,5 @@ Fondasi repo jalan (render uji 1080x1920 30 fps berhasil di mesin cloud), tapi i
 - Pustaka gestur: baru 6 dari 101 gestur (`src/tokoh/gestur.ts`).
 - Muka: baru biasa, senang, kaget, sedih, licik. Muka "teriak mata terpejam + tanda seru" belum.
 - `KameraNyata`: buram latar (DOF) dan buram gerak belum; AO memakai SSAO bawaan postprocessing.
-- Preset keluarga "aku" dan keluarga Bagas belum dibuat.
+- Preset keluarga "aku" dan keluarga Bagus belum dibuat.
 - Benda Blender via `bpy`: belum ada alat impornya.

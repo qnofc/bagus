@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""mata_telinga.py: kontrak skill "mata & telinga" TOKEKK VERSE. Deterministik, gagal keras.
+"""mata_telinga.py: kontrak skill "mata & telinga" bagus-animation. Deterministik, gagal keras.
 
 Pakai:
   .venv/bin/python alat/mata_telinga.py VIDEO_ATAU_AUDIO [--keluar FOLDER] [--patokan episode|referensi]
         [--fps-burst 10] [--jendela 0.6] [--model small] [--naskah naskah.txt] [--tanpa-audio] [--durasi 120]
 
-Kontrak (dari Bagas, 31 Des 2026):
+Kontrak (dari Bagus, 31 Des 2026):
  1. Input wajib file lokal yang valid. Tidak ada / kosong / tidak bisa didekode -> keluar non-zero.
  2. Visual: deteksi pergantian adegan (ffmpeg scene) + burst bingkai rapat (default 10/dtk) HANYA di
     segmen kunci (pergantian adegan dan puncak gerak), lalu lembar kontak (grid).
@@ -463,7 +463,7 @@ def main() -> None:
                f"- Transien: {audio['jumlah_transien']}; sepi > 1,63 dtk: {len(audio['sepi_lebih_1_63'])}"]
     if cek:
         md += ["", "## Penilaian dari angka (patokan episode)", ""] + [f"- {'pas  ' if ok else 'BELUM'} {n}: {v}" for n, ok, v in cek]
-    md += ["", "Catatan: status hanya dari angka di artefak di atas. Enak atau tidaknya tetap penilaian Bagas."]
+    md += ["", "Catatan: status hanya dari angka di artefak di atas. Enak atau tidaknya tetap penilaian Bagus."]
     (keluar / "audit_report.md").write_text("\n".join(md) + "\n")
     (keluar / "run.json").write_text(json.dumps({"input": info, "langkah": langkah, "kode_keluar": kode, "status": status,
                                                  "penilaian": [{"cek": n, "pas": ok, "nilai": v} for n, ok, v in cek]}, indent=1, ensure_ascii=False))

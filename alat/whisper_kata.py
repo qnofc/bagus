@@ -6,7 +6,7 @@ Pakai:
   python3 alat/whisper_kata.py --dari-json kata.json --ts remotion3d/src/<nama>/kata.ts
 
 - Memakai faster-whisper kalau ada, kalau tidak openai-whisper. Bahasa Indonesia.
-- --naskah: teks bersih yang disetujui Bagas. Kata hasil whisper diganti ejaan naskah
+- --naskah: teks bersih yang disetujui Bagus. Kata hasil whisper diganti ejaan naskah
   (urutan kata disejajarkan), waktunya tetap dari rekaman.
 - Subtitle per kata: tampil minimal 0,14 dtk (aturan 13). Kata yang lebih pendek ditandai
   "pendek": true supaya sinkron.py dan kilat.mjs memeriksanya; waktu asli TIDAK digeser.

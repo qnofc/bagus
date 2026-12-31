@@ -1,6 +1,6 @@
 ---
 name: whisper
-description: Membaca waktu mulai dan selesai tiap kata dari rekaman supaya subtitle per kata, gerak mulut, dan gambar pas di suaranya. Dipakai sesudah rekaman dipilih Bagas dan saat mengecek narasi di campuran akhir.
+description: Membaca waktu mulai dan selesai tiap kata dari rekaman supaya subtitle per kata, gerak mulut, dan gambar pas di suaranya. Dipakai sesudah rekaman dipilih Bagus dan saat mengecek narasi di campuran akhir.
 ---
 # Whisper: subtitle pas di suara
 

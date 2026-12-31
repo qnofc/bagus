@@ -2,7 +2,7 @@
 name: mata-telinga
 description: Kontrak wajib "mata & telinga" untuk SETIAP video atau audio (referensi, draf, contoh 15 detik, video jadi). Deterministik, gagal keras kalau input tidak bisa diakses/didekode, menghasilkan frames/, contact_sheets/, motion.json, audio_metrics.json, transcript.json, audit_report.md. Status pas/belum hanya dari angka artefak.
 ---
-# Mata & telinga (kontrak Bagas, 31 Des 2026)
+# Mata & telinga (kontrak Bagus, 31 Des 2026)
 
 **Jangan pernah bilang sudah "menonton", "mendengar", "menguji", atau "meneruskan" video/audio
 kalau skrip ini belum jalan pada berkas itu dan artefaknya belum ada.** Claude tidak bisa memutar
@@ -11,7 +11,7 @@ video atau mendengar suara; yang dilihat hanya bingkai dan angka dari skrip ini.
 ## Jalankan
 ```bash
 .venv/bin/python alat/mata_telinga.py <berkas> --patokan episode        # draf / video jadi
-.venv/bin/python alat/mata_telinga.py <berkas> --patokan referensi      # video contoh dari Bagas
+.venv/bin/python alat/mata_telinga.py <berkas> --patokan referensi      # video contoh dari Bagus
 # opsi: --keluar <folder> --fps-burst 10 --jendela 0.6 --naskah naskah.txt --durasi 120 --tanpa-audio
 echo "kode keluar: $?"
 ```
@@ -30,7 +30,7 @@ echo "kode keluar: $?"
    Whisper -> `transcript.json` (waktu per kata). Gagal -> keluar 5.
 5. Tiap run menulis `audit_report.md` + `run.json` (langkah, kode keluar, penilaian).
 
-## Melapor ke Bagas
+## Melapor ke Bagus
 Untuk tiap berkas sebut: baris ffprobe, kode keluar, jalur artefak + jumlah/ukuran, angka kunci
 dari motion.json dan audio_metrics.json, dan langkah yang gagal beserta alasannya. Status **pas/belum**
 hanya dari bagian "Penilaian dari angka" di `audit_report.md` (patokan episode). Video referensi tidak

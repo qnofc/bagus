@@ -1,4 +1,4 @@
-// Efek KameraNyata: warna dasar + color grading TOKEKK VERSE (aturan 11).
+// Efek KameraNyata: warna dasar + color grading bagus-animation (aturan 11).
 // Urutan di dalam shader: warna dasar (hangat, saturasi, kontras, filmik) -> grading.
 import {Effect} from 'postprocessing';
 import {Uniform, Vector3} from 'three';

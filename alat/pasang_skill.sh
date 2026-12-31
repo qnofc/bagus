@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tahap 0 (sekali per mesin): pasang semua yang dibutuhkan untuk membuat episode TOKEKK VERSE.
+# Tahap 0 (sekali per mesin): pasang semua yang dibutuhkan untuk membuat episode bagus-animation.
 #   bash alat/pasang_skill.sh            -> ffmpeg, Mesa, pustaka Chromium, Python (numpy, pillow), Node deps
 #   bash alat/pasang_skill.sh --whisper  -> tambah faster-whisper (baca waktu tiap kata)
 #   bash alat/pasang_skill.sh --global   -> skill juga ditautkan ke ~/.claude/skills (dipakai di luar repo)

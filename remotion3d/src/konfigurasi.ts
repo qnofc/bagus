@@ -1,5 +1,5 @@
-// Semua angka tetap dari aturan produksi TOKEKK VERSE (docs/aturan.md).
-// Kalau Bagas merevisi, ubah DI SINI (satu sumber), lalu catat di docs/aturan.md.
+// Semua angka tetap dari aturan produksi bagus-animation (docs/aturan.md).
+// Kalau Bagus merevisi, ubah DI SINI (satu sumber), lalu catat di docs/aturan.md.
 
 // ---- 1. Dasar (aturan bagian 1) ----
 export const VIDEO = {
@@ -105,7 +105,7 @@ export const WATERMARK = {
   lebarPx: 300,
   atasPx: 150,
   kiriPx: 36,
-  berkas: 'watermark_tokekk_verse.png', // taruh di remotion3d/public/
+  berkas: 'watermark_bagus-animation.png', // taruh di remotion3d/public/
 } as const;
 
 // ---- 9 & 12. Waktu gambar & kamera ----
@@ -115,8 +115,8 @@ export const WAKTU = {
   sepiMaksDetik: 1.63,
 } as const;
 
-// ---- Pola kamera dari video referensi gerak Bagas (docs/referensi_gerak.md) ----
-// Aturan Bagas tetap menang: tidak ada bagian sepi > 1,63 dtk, satu gerak bermakna per gambar.
+// ---- Pola kamera dari video referensi gerak Bagus (docs/referensi_gerak.md) ----
+// Aturan Bagus tetap menang: tidak ada bagian sepi > 1,63 dtk, satu gerak bermakna per gambar.
 export const KAMERA_REF = {
   tahanDetik: [1.0, 2.0] as [number, number], // tahan sebelum/sesudah gerak
   gerakCepatDetik: [0.3, 0.5] as [number, number], // pindah cepat (push-in, geser) lalu mendarat

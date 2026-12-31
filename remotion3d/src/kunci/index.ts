@@ -7,17 +7,17 @@ import {TOKOH} from '../konfigurasi';
 
 type Status = {kunci: boolean; rok: boolean; font: boolean; peringatan: string[]};
 
-const g = globalThis as unknown as {__tokekk?: Status};
+const g = globalThis as unknown as {__bagusAnimation?: Status};
 export const status = (): Status => {
-  if (!g.__tokekk) g.__tokekk = {kunci: false, rok: false, font: false, peringatan: []};
-  return g.__tokekk;
+  if (!g.__bagusAnimation) g.__bagusAnimation = {kunci: false, rok: false, font: false, peringatan: []};
+  return g.__bagusAnimation;
 };
 
 export const peringatkan = (pesan: string) => {
   const s = status();
   if (!s.peringatan.includes(pesan)) {
     s.peringatan.push(pesan);
-    console.warn('[TOKEKK] ' + pesan);
+    console.warn('[bagus-animation] ' + pesan);
   }
 };
 
